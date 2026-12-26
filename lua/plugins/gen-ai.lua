@@ -1,7 +1,7 @@
 local has_supermaven
 local function supermaven_exists()
     if has_supermaven == nil then
-        local s = vim.loop.fs_stat(vim.env.HOME .. "/.supermaven")
+        local s = vim.uv.fs_stat(vim.env.HOME .. "/.supermaven")
         has_supermaven = s and s.type == "directory"
     end
     return has_supermaven

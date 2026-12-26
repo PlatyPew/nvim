@@ -45,17 +45,7 @@ end
 glo.python3_host_prog = fn.stdpath("data") .. "/venv/bin/python"
 
 -- Clipboard
-glo.clipboard = {
-    name = "OSC 52",
-    copy = {
-        ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-        ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-    },
-    paste = {
-        ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-        ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
-    },
-}
+glo.clipboard = "osc52"
 
 -- Better quickfix UI
 function _G.qftf(info)

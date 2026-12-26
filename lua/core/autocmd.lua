@@ -92,7 +92,7 @@ autocmd({ "FileType" }, {
     group = augroup("dap_quit", {}),
     pattern = { "dap-view", "dap-view-term", "dap-repl" },
     callback = function(args)
-        vim.keymap.set("n", "q", "<C-w>q", { buffer = args.buf })
+        vim.keymap.set("n", "q", "<C-w>q", { buf = args.buf })
     end,
 })
 
@@ -124,13 +124,13 @@ autocmd("FileType", {
                 vim.fn.cursor(new_line_number, 1)
             end
         end, {
-            buffer = true,
+            buf = args.buf,
             noremap = true,
             silent = true,
             desc = "Remove quickfix item under cursor",
         })
 
-        vim.keymap.set("n", "q", "<C-w>q", { buffer = args.buf, desc = "Close quickfix list" })
+        vim.keymap.set("n", "q", "<C-w>q", { buf = args.buf, desc = "Close quickfix list" })
 
         vim.opt_local.winfixbuf = true
     end,

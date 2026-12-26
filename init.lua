@@ -17,7 +17,7 @@ end
 require("core.options")
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-local init_spec = vim.loop.fs_stat(lazypath)
+local init_spec = vim.uv.fs_stat(lazypath)
 if not init_spec then
     vim.fn.system({
         "git",
