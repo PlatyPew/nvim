@@ -17,5 +17,5 @@ remap("n", "<Leader>hi", function() require('kulala').inspect() end, { desc = "I
 remap("n", "<Leader>hs", function() require('kulala').show_stats() end, { desc = "Show HTTP Request Stats" })
 remap("n", "<Leader>hc", function() require('kulala').copy() end, { desc = "Copy HTTP Request as cURL" })
 remap("n", "<Leader>hC", function() require('kulala').from_curl() end, { desc = "Import from cURL" })
-remap("n", "<Leader>ht", function() require('kulala').toggle_view() end, { desc = "Toogle HTTP Body or Header" })
+remap("n", "<Leader>ht", function() require('kulala').toggle_view() end, { desc = "Toggle HTTP Body or Header" })
 -- stylua: ignore end
