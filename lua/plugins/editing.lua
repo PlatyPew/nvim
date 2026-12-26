@@ -47,7 +47,7 @@ return {
     {
         "nvim-mini/mini.splitjoin",
         keys = {
-            { "gS", desc = "Toggle Split Join", move = { "n", "x" } },
+            { "gS", desc = "Toggle Split Join", mode = { "n", "x" } },
         },
         config = true,
     },
