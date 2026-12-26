@@ -135,6 +135,7 @@ return {
                 { "<Leader>d", group = "DAP" },
                 { "<Leader>f", group = "Picker" },
                 { "<Leader>g", group = "Git", mode = { "n", "v" } },
+                { "<Leader>gx", group = "Conflict" },
                 {
                     { "<Leader>i", group = "Installers" },
                     { "<Leader>il", "<Cmd>Lazy<CR>", desc = "Plugin Manager" },

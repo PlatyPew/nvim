@@ -63,6 +63,7 @@ return {
 
             { "<leader>gl", function() Snacks.picker.git_log({ layout = "sidebar" }) end, desc = "Git Log" },
             { "<leader>gL", function() Snacks.picker.git_log_line({ layout = "sidebar" }) end, desc = "Git Log Line" },
+            { "<leader>gxl", function() Snacks.picker.git_status({ title = "Git Conflicts", cwd = vim.fs.root(0, ".git"), transform = function(item) return item.status:find("U") ~= nil or item.status == "AA" or item.status == "DD" end }) end, desc = "Conflict List" },
 
             { "<leader>ld", function() Snacks.picker.diagnostics({ layout = "ivy" }) end, desc = "Diagnostics" },
             { "<leader>lD", function() Snacks.picker.diagnostics_buffer({ layout = "ivy" }) end, desc = "Buffer Diagnostics" },
