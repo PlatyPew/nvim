@@ -19,7 +19,6 @@ return {
     { "mini.splitjoin", version = "*" },
     { "mini.surround", version = "*" },
     { "minuet-ai.nvim", version = "*" },
-    { "molten-nvim", version = "^1.9.2" },
     { "nvim-dap-view", version = "^1.1.1" },
     { "nvim-java", version = "^4.1.0" },
     { "nvim-java-core", version = "*", ft = "java" },
@@ -44,6 +43,7 @@ return {
     { "ultimate-autopair.nvim", branch = "v0.6" },
 
     { "live-preview.nvim", commit = "a30e54e" },
+    { "molten-nvim", commit = "bedea63" }, -- snacks.nvim image provider is not in a release yet
     { "nvim-dap", commit = "9e848e0" },
     { "vim-suda", commit = "c492741" },
 
