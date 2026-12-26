@@ -31,7 +31,6 @@
   "mini.splitjoin": { "branch": "main", "commit": "f40a3f239ced93213d7dd5ef9a4aee6f5df7f83d" },
   "mini.surround": { "branch": "main", "commit": "77f376bdebb3440ad13bc40b48062b29bccb7577" },
   "molten-nvim": { "branch": "main", "commit": "bedea63819c618e007e7c40059fc6e72d598c8df" },
-  "multicursor.nvim": { "branch": "main", "commit": "c574bfc1f7e63dfea3e64b8453c9f7c660127238" },
   "neogen": { "branch": "main", "commit": "23e7e9f883d01289ebd90e98025acc860ea26366" },
   "neogit": { "branch": "master", "commit": "c0f10e534b0f64518a445d35833b9bc95c224224" },
   "noice.nvim": { "branch": "main", "commit": "7bfd942445fb63089b59f97ca487d605e715f155" },

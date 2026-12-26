@@ -57,7 +57,6 @@ return {
     -- { "lazydev.nvim", version = "*" },
     -- { "lualine.nvim", version = "*" },
     -- { "mason-null-ls.nvim", version = "*" },
-    -- { "multicursor.nvim", version = "*" },
     -- { "neogen", version = "*" },
     -- { "neogit", version = "*" },
     -- { "noice.nvim", version = "*" },

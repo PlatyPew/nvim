@@ -53,42 +53,6 @@ return {
     },
 
     {
-        "jake-stewart/multicursor.nvim",
-        -- stylua: ignore
-        keys = {
-            { "<A-Up>", function() require("multicursor-nvim").lineAddCursor(-1) end, mode = { "n", "x" } },
-            { "<A-Down>", function() require("multicursor-nvim").lineAddCursor(1) end, mode = { "n", "x" } },
-            { "<C-N>", function() require("multicursor-nvim").matchAddCursor(1) end, mode = { "n", "x" } },
-        },
-        config = function()
-            local mc = require("multicursor-nvim")
-            mc.setup()
-
-            local remap = vim.keymap.set
-
-            remap({"n", "v"}, "<A-S-up>", function() mc.lineSkipCursor(-1) end)
-            remap({"n", "v"}, "<A-S-down>", function() mc.lineSkipCursor(1) end)
-            remap({"n", "v"}, "<A-left>", mc.prevCursor)
-            remap({"n", "v"}, "<A-right>", mc.nextCursor)
-            remap({"n", "v"}, "<C-q>", function() mc.matchSkipCursor(1) end)
-            remap({"n", "v"}, "<leader>x", mc.deleteCursor)
-
-            remap("n", "<esc>", function()
-                if not mc.cursorsEnabled() then
-                    mc.enableCursors()
-                elseif mc.hasCursors() then
-                    mc.clearCursors()
-                else
-                end
-            end)
-
-            remap("x", "I", "<Esc>`<i")
-
-            remap("v", "M", mc.matchCursors)
-        end,
-    },
-
-    {
         "mattn/emmet-vim",
         -- stylua: ignore
         keys = {

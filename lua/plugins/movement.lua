@@ -6,18 +6,82 @@ return {
             { "<CR>", function() require("flash").jump() end, mode = { "n", "x" } },
             { "f", "F", "t", "T", mode = { "n", "x" } },
         },
+        init = function()
+            -- Flash reads the target character of f/F/t/T itself, which cannot be
+            -- replayed at every built-in multicursor. While the current buffer has
+            -- cursors the built-in motions are used; flash is put back afterwards.
+            local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+            local saved
+
+            local function swap_out()
+                saved = {}
+                for _, key in ipairs({ "f", "F", "t", "T", "," }) do
+                    for _, mode in ipairs({ "n", "x", "o" }) do
+                        local map = vim.fn.maparg(key, mode, false, true)
+                        if map.callback then
+                            table.insert(saved, map)
+                            vim.keymap.del(mode, key)
+                        end
+                    end
+                end
+            end
+
+            local group = vim.api.nvim_create_augroup("flash_multicursor", {})
+            vim.api.nvim_create_autocmd({ "CmdAtom", "BufEnter" }, {
+                group = group,
+                callback = function()
+                    local active = #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0
+                    if active == (saved ~= nil) then
+                        return
+                    end
+
+                    if active then
+                        swap_out()
+                    else
+                        for _, map in ipairs(saved) do
+                            vim.fn.mapset(map)
+                        end
+                        saved = nil
+                    end
+                end,
+            })
+
+            -- Flash got loaded while cursors exist: its fresh maps replace the saved ones
+            vim.api.nvim_create_autocmd("User", {
+                group = group,
+                pattern = "LazyLoad",
+                callback = function(event)
+                    if saved and event.data == "flash.nvim" then
+                        swap_out()
+                    end
+                end,
+            })
+        end,
         config = true,
     },
 
     {
         "chrisgrieser/nvim-spider",
-        -- stylua: ignore
-        keys = {
-            { "w", function() require("spider").motion("w") end, mode = { "n", "o", "x" } },
-            { "e", function() require("spider").motion("e") end, mode = { "n", "o", "x" } },
-            { "b", function() require("spider").motion("b") end, mode = { "n", "o", "x" } },
-            { "ge", function() require("spider").motion("ge") end, mode = { "n", "o", "x" } },
-        },
+        lazy = true,
+        init = function()
+            -- Same motions as before, but as <Cmd> strings set up front: Lua-function
+            -- maps and lazy key stubs are not replayed at the built-in multicursors
+            local function spider(motion)
+                return "<Cmd>lua require('spider').motion('" .. motion .. "')<CR>"
+            end
+
+            for _, motion in ipairs({ "w", "e", "b", "ge" }) do
+                vim.keymap.set({ "n", "o", "x" }, motion, spider(motion))
+            end
+
+            -- cw at several cursors on one line loses cursors with spider, so the
+            -- built-in w is used for it while cursors exist
+            local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+            vim.keymap.set("o", "w", function()
+                local cursors = #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0
+                return (cursors and vim.v.operator == "c") and "w" or spider("w")
+            end, { expr = true })
+        end,
     },
 
     {
