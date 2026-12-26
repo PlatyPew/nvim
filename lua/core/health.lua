@@ -1,6 +1,6 @@
-local start = vim.health.start or vim.health.report_start
-local ok = vim.health.ok or vim.health.report_ok
-local warn = vim.health.warn or vim.health.report_warn
+local start = vim.health.start
+local ok = vim.health.ok
+local warn = vim.health.warn
 
 local M = {}
 
@@ -8,6 +8,7 @@ local function check_executables()
     local executables = {
         "fd",
         "git",
+        "gs",
         "java",
         "magick",
         "node",

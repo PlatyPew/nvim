@@ -18,6 +18,7 @@ nvim --headless "+Lazy! sync" +qa
 
 - `fd`
 - `gcc` or `clang`
+- `ghostscript`
 - `git`
 - `imagemagick`
 - `node` (with `npm`)
