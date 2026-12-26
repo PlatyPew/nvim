@@ -6,7 +6,8 @@ return {
         lazy = true,
         config = function()
             if require("jit").os == "Linux" and require("jit").arch == "arm64" then
-                vim.lsp.config("clangd", {})
+                -- Mason ships no clangd build here, so enable the system one
+                vim.lsp.enable("clangd")
             end
 
             vim.lsp.config("basedpyright", {
@@ -91,11 +92,7 @@ return {
     {
         "folke/lazydev.nvim",
         ft = "lua",
-        opts = {
-            library = {
-                { path = "luvit-meta/library", words = { "vim%.uv" } },
-            },
-        },
+        config = true,
     },
 
     {
@@ -146,11 +143,9 @@ return {
             })
 
             vim.lsp.config("jdtls", {
-                default_config = {
-                    settings = {
-                        java = {
-                            configuration = { runtimes = runtimes },
-                        },
+                settings = {
+                    java = {
+                        configuration = { runtimes = runtimes },
                     },
                 },
             })
