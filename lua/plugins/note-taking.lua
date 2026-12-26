@@ -60,9 +60,8 @@ return {
         ft = { "markdown", "quarto" },
         dependencies = {},
         opts = {
-            latex_enabled = false,
+            latex = { enabled = false },
             file_types = { "markdown", "quarto" },
-            highlights = { code = "" },
             -- code = { above = "", below = "" },
         },
         config = function(_, opts)
