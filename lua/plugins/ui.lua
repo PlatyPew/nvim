@@ -116,7 +116,7 @@ return {
                                 ["dap-repl"] = " Debug",
                                 ["dap-view"] = " Debug",
                                 ["dap-view-term"] = "Debug Shell",
-                                ["dap_disassembly"] = " Debug",
+                                ["dap-disassembly"] = " Debug",
                                 NeogitStatus = " Neogit",
                                 OverseerList = " Overseer",
                                 checkhealth = " Health Check",
@@ -125,10 +125,6 @@ return {
                                 mason = "󰇚 Mason",
                                 oil = "Oil",
                                 qf = " Quickfix",
-                                sagacallhierarchy = " Call Hierarchy",
-                                sagafinder = " References",
-                                sagaoutline = " Outline",
-                                sagarename = " Rename",
                                 snacks_picker_input = " Picker",
                                 snacks_picker_list = "󰙅 Explorer",
                                 snacks_terminal = "Terminal",
@@ -145,7 +141,14 @@ return {
                         },
                     },
                 },
-                extensions = { "nvim-dap-ui", "quickfix" },
+                extensions = {
+                    -- Same statusline lualine's nvim-dap-ui extension gave the REPL
+                    {
+                        sections = { lualine_a = { { "filename", file_status = false } } },
+                        filetypes = { "dap-repl" },
+                    },
+                    "quickfix",
+                },
             })
         end,
     },
