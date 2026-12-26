@@ -142,7 +142,7 @@ return {
                 },
                 { "<Leader>j", group = "Molten" },
                 {
-                    { "<Leader>l", group = "LSP" },
+                    { "<Leader>l", group = "LSP", mode = { "n", "v" } },
                     { "<Leader>lr", vim.lsp.buf.rename, desc = "Rename" },
                 },
                 { "<Leader>n", group = "Notifier" },

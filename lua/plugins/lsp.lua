@@ -59,6 +59,16 @@ return {
             { "<Leader>lo", function() Snacks.picker.lsp_outgoing_calls() end, desc = "Outgoing Calls" },
             { "<Leader>lp", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
             { "<Leader>lx", function() Snacks.picker.lsp_references() end, desc = "Find References" },
+
+            { "<Leader>ls", function() Snacks.picker.lsp_workspace_symbols() end, desc = "Workspace Symbols" },
+            { "<Leader>lt", function() vim.lsp.buf.typehierarchy("supertypes") end, desc = "Supertypes" },
+            { "<Leader>lT", function() vim.lsp.buf.typehierarchy("subtypes") end, desc = "Subtypes" },
+            { "<Leader>ll", function() vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled()) end, desc = "Toggle Code Lens" },
+            { "<Leader>lL", function() vim.lsp.codelens.run() end, desc = "Run Code Lens" },
+
+            { "<Leader>lR", function() vim.lsp.buf.code_action({ context = { only = { "refactor" } } }) end, desc = "Refactor", mode = { "n", "x" } },
+            { "<Leader>le", function() vim.lsp.buf.code_action({ context = { only = { "refactor.extract" } } }) end, desc = "Extract", mode = { "n", "x" } },
+            { "<Leader>lq", function() vim.lsp.buf.code_action({ context = { only = { "quickfix" } } }) end, desc = "Quick Fix", mode = { "n", "x" } },
         },
         init = function()
             vim.diagnostic.config({
