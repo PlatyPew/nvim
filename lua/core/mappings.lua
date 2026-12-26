@@ -50,10 +50,10 @@ remap("n", "<Leader>qo", function()
         vim.cmd("copen")
     end
 end, { desc = "Toggle Quickfix List" })
-remap("n", "<Leader>qh", "<Cmd>cfirst<CR>", { desc = "Cycle First Quickfix List" })
-remap("n", "<Leader>qh", "<Cmd>cnext<CR>", { desc = "Cycle Next Quickfix List" })
-remap("n", "<Leader>qk", "<Cmd>cprevious<CR>", { desc = "Cycle Previous Quickfix List" })
-remap("n", "<Leader>ql", "<Cmd>clast<CR>", { desc = "Cycle Last Quickfix List" })
+remap("n", "<Leader>qh", "<Cmd>cfirst<CR>", { desc = "First Quickfix Item" })
+remap("n", "<Leader>qj", "<Cmd>cnext<CR>", { desc = "Next Quickfix Item" })
+remap("n", "<Leader>qk", "<Cmd>cprevious<CR>", { desc = "Previous Quickfix Item" })
+remap("n", "<Leader>ql", "<Cmd>clast<CR>", { desc = "Last Quickfix Item" })
 
 -- Stops cursor from flying everywhere
 remap("n", "n", "nzzzv")
