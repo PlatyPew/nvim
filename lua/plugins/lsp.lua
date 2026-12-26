@@ -51,7 +51,6 @@ return {
 
             { "[d", function() vim.diagnostic.jump({ count = -1, float = { border = "rounded", max_width = 80 } }) end, desc = "Previous Diagnostic" },
             { "]d", function() vim.diagnostic.jump({ count = 1, float = { border = "rounded", max_width = 80 } }) end, desc = "Next Diagnostic" },
-            { "<Leader>ld", function() vim.diagnostic.open_float() end, desc = "Line Diagnostics" },
 
             { "<Leader>lO", function() Snacks.picker.lsp_symbols() end, desc = "Outline" },
             { "<Leader>lc", function() vim.lsp.buf.code_action() end, desc = "Code Action" },
