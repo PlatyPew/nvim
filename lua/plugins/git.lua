@@ -29,11 +29,11 @@ return {
 
             -- stylua: ignore start
             local remap = vim.keymap.set
-            remap("n", "[g", "<Cmd>Gitsigns prev_hunk<CR>", { desc = "Previous Hunk" })
-            remap("n", "]g",  "<Cmd>Gitsigns next_hunk<CR>", { desc = "Next Hunk" })
+            remap("n", "[g", "<Cmd>Gitsigns nav_hunk prev<CR>", { desc = "Previous Hunk" })
+            remap("n", "]g",  "<Cmd>Gitsigns nav_hunk next<CR>", { desc = "Next Hunk" })
 
-            remap("n", "<Leader>g[", "<Cmd>Gitsigns prev_hunk<CR>", { desc = "Previous Hunk" })
-            remap("n", "<Leader>g]", "<Cmd>Gitsigns next_hunk<CR>", { desc = "Next Hunk" })
+            remap("n", "<Leader>g[", "<Cmd>Gitsigns nav_hunk prev<CR>", { desc = "Previous Hunk" })
+            remap("n", "<Leader>g]", "<Cmd>Gitsigns nav_hunk next<CR>", { desc = "Next Hunk" })
             remap("n", "<Leader>gB", "<Cmd>Gitsigns blame<CR>", { desc = "Blame Buffer" })
             remap("n", "<Leader>gR", "<Cmd>Gitsigns reset_buffer<CR>", { desc = "Reset Buffer" })
             remap("n", "<Leader>gS", "<Cmd>Gitsigns stage_buffer<CR>", { desc = "Stage Buffer" })
