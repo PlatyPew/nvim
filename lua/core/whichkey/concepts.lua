@@ -1,6 +1,5 @@
--- concept -> { glyph, default colour }; the Nerd Font name of the glyph is in the comment.
--- A registry row names a concept and may override the colour (the tint of a paired key).
--- Colours are which-key's: azure blue cyan green grey orange purple red yellow.
+-- concept -> { glyph, colour }. Glyph name in trailing comment.
+-- Colours: azure blue cyan green grey orange purple red yellow.
 -- stylua: ignore
 return {
     ["git"]                   = { "\u{F02A2}", "orange"  }, -- md-git

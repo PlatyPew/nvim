@@ -1,17 +1,7 @@
--- which-key icon registry: prefix names.
--- Row: { modes, lhs, concept, [colour], [desc = "display-only label"] }
---   modes    any of n x o s i c t in one string ("nx"); never v
---   concept  a key of ../concepts.lua, which names the glyph and the default colour
---   colour   overrides the concept's colour: the tint of the capital, End or backward key of a pair
---   desc     shown in place of the keymap's own description; no mapping is touched
--- groups: a groups row needs desc (the group name), hidden while the prefix has no keys.
---   { "nx", "<Leader>g", "git", desc = "Git" },
--- keys: a prefix without a name on master that some plugin window binds as a complete key (the
--- snacks dashboard's g, the Kulala response window's [ and ]). The name shows while the prefix is
--- unmapped; a buffer-local keymap on it keeps its own text, or takes its row in scoped.lua.
--- <Leader>h is here for another reason: a child row in scoped.lua renames it in CodeDiff panes.
--- <Leader>b and <Leader>R are bound that way too (CodeDiff, the dadbod result buffer) but are
--- groups rows: master names them in every window, so the name wins there as well.
+-- Prefix names. Row format: see config.lua.
+-- groups: needs desc. Hidden while prefix has no keys.
+-- keys: prefix some plugin window binds as a full key. Name shows while unmapped.
+-- <Leader>h is a keys row so scoped.lua can rename it in CodeDiff.
 -- stylua: ignore
 return {
     groups = {

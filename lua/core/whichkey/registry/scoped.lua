@@ -1,21 +1,9 @@
--- which-key icon registry: buffer-local keymaps (ftplugins, plugin windows, attach-time maps).
--- Row: { modes, lhs, concept, [colour], [desc = "display-only label"] }
---   modes    any of n x o s i c t in one string ("nx"); never v
---   concept  a key of ../concepts.lua, which names the glyph and the default colour
---   colour   overrides the concept's colour: the tint of the capital, End or backward key of a pair
---   desc     shown in place of the keymap's own description; no mapping is touched
--- A scoped row is used only while the lhs is buffer-local, and needs one of:
---   ft = "python"               the buffer's filetype, or a list of them (tried before rows without ft)
---   when = "Go to definition"   the keymap's exact description ("" for a keymap without one)
---   when_prefix = "blink.cmp:"  the start of the keymap's description
---   { "xo", "[m", "method", desc = "Previous Method Start", ft = "python" },
---   { "n", "gnd", "definition", when = "Go to definition" },
--- A row with child names a prefix that has no keymap of its own. It is used while the key
--- lhs .. child is buffer-local; when and when_prefix are then matched against that key's
--- description. It needs desc (the name). In every other buffer the prefix shows its other row.
---   { "n", "<Leader>h", "diff", desc = "Hunk", child = "s", when = "Stage hunk under cursor" },
--- Rows are grouped by plugin window. A row with ft and when "" labels a keymap that has no
--- description of its own; it stops applying if the plugin adds one.
+-- Buffer-local keymaps (ftplugins, plugin windows). Row format: see config.lua.
+-- Used only while lhs is buffer-local. Needs one of:
+--   ft = "python" or { "a", "b" }   buffer filetype (tried first)
+--   when = "Go to definition"       exact keymap desc ("" for none)
+--   when_prefix = "blink.cmp:"      start of keymap desc
+--   child = "s"   names a prefix with no keymap while lhs..child is buffer-local; needs desc
 -- stylua: ignore
 return {
     scoped = {
@@ -54,12 +42,10 @@ return {
         { "xo", "]]", "class", desc = "Next Top-Level Start", ft = "python" },
         { "xo", "]m", "method", desc = "Next Method Start", ft = "python" },
         -- Neogit
-        --   NeogitCommitSelectView
         { "nxs", "<CR>", "accept", desc = "Select Commit", ft = "NeogitCommitSelectView", when = "" },
         { "n", "<Esc>", "close", desc = "Close", ft = { "NeogitCommitSelectView", "NeogitCommitView", "NeogitGitCommandHistory", "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "NeogitStashView", "mason" }, when = "" },
         { "n", "Y", "copy", "azure", desc = "Yank Commit Hash", ft = { "NeogitCommitSelectView", "NeogitLogView", "NeogitReflogView" }, when = "" },
         { "n", "q", "close", desc = "Close", ft = { "NeogitCommitSelectView", "NeogitCommitView", "NeogitDiffView", "NeogitGitCommandHistory", "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "NeogitStashView", "NeogitStatus", "gitcommit", "gitrebase", "mason" }, when = "" },
-        --   NeogitCommitView
         { "n", "-", "git.reverse", desc = "Reverse Hunk Or File", ft = "NeogitCommitView", when = "" },
         { "n", "<CR>", "gotofile", desc = "Go To File", ft = { "NeogitCommitView", "NeogitStatus" }, when = "" },
         { "n", "<Tab>", "fold.toggle", desc = "Toggle Fold", ft = { "NeogitCommitView", "NeogitDiffView", "NeogitGitCommandHistory", "NeogitLogView", "NeogitRefsView", "NeogitStatus" }, when = "" },
@@ -87,11 +73,8 @@ return {
         { "n", "za", "fold.toggle", desc = "Toggle fold under cursor", ft = { "NeogitCommitView", "NeogitDiffView", "NeogitStatus" }, when = "" },
         { "n", "{", "git", "cyan", desc = "Previous Hunk Header", ft = { "NeogitCommitView", "NeogitDiffView", "NeogitStatus" }, when = "" },
         { "n", "}", "git", "blue", desc = "Next Hunk Header", ft = { "NeogitCommitView", "NeogitDiffView", "NeogitStatus" }, when = "" },
-        --   NeogitDiffView
-        --   NeogitGitCommandHistory
         { "n", "<C-K>", "seq.prev", "cyan", desc = "Previous Command", ft = "NeogitGitCommandHistory", when = "" },
         { "n", "<NL>", "seq.next", "cyan", desc = "Next Command", ft = "NeogitGitCommandHistory", when = "" },
-        --   NeogitLogView
         { "n", "+", "add", desc = "Load More Commits", ft = "NeogitLogView", when = "" },
         { "n", "<C-K>", "dir.up", "cyan", desc = "Peek Previous", ft = { "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "NeogitStashView" }, when = "" },
         { "n", "<CR>", "show", desc = "Show Commit", ft = { "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "gitrebase" }, when = "" },
@@ -115,24 +98,19 @@ return {
         { "nxs", "r", "git.rebase", desc = "Rebase Popup", ft = { "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "NeogitStashView", "NeogitStatus" }, when = "" },
         { "nxs", "t", "tag", desc = "Tag Popup", ft = { "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "NeogitStashView", "NeogitStatus" }, when = "" },
         { "nxs", "v", "git.revert", desc = "Revert Popup", ft = { "NeogitLogView", "NeogitReflogView", "NeogitRefsView", "NeogitStashView", "NeogitStatus" }, when = "" },
-        --   NeogitPopup
         { "n", "<Esc>", "close", desc = "Close Popup", ft = "NeogitPopup", when = "" },
         { "n", "<Tab>", "toggle", "orange", desc = "Toggle Item Under Cursor", ft = "NeogitPopup", when = "" },
         { "n", "q", "close", desc = "Close Popup", ft = "NeogitPopup", when = "" },
-        --   NeogitReflogView
-        --   NeogitRefsView
         { "n", "<C-R>", "refresh", desc = "Refresh", ft = { "NeogitRefsView", "NeogitStatus" }, when = "" },
         { "n", "j", "dir.down", desc = "Next Ref", ft = "NeogitRefsView", when = "" },
         { "n", "k", "dir.up", desc = "Previous Ref", ft = "NeogitRefsView", when = "" },
         { "nxs", "x", "delete", desc = "Delete Branch", ft = "NeogitRefsView", when = "" },
-        --   NeogitStashView
         { "n", "<CR>", "show", desc = "Show Stash", ft = "NeogitStashView", when = "" },
         { "n", "<S-CR>", "preview", desc = "Peek Stash", ft = "NeogitStashView", when = "" },
         { "n", "A", "git.stash_pop", desc = "Pop Stash", ft = "NeogitStashView", when = "" },
         { "n", "Y", "copy", "azure", desc = "Yank Stash Name", ft = "NeogitStashView", when = "" },
         { "nxs", "x", "delete", desc = "Drop Stash", ft = "NeogitStashView", when = "" },
         { "xs", "A", "git.stash_pop", desc = "Pop Stash (Not Implemented)", ft = "NeogitStashView", when = "" },
-        --   NeogitStatus
         { "n", "$", "history", desc = "Git Command History", ft = "NeogitStatus", when = "" },
         { "nxs", "-", "git.reverse", desc = "Reverse", ft = "NeogitStatus", when = "" },
         { "n", "1", "fold.depth1", desc = "Fold To Depth 1", ft = "NeogitStatus", when = "" },
@@ -170,7 +148,6 @@ return {
         { "n", "zO", "fold.depth4", desc = "Fold To Depth 4", ft = "NeogitStatus", when = "" },
         { "n", "zc", "fold.close", desc = "Close fold under cursor", ft = "NeogitStatus", when = "" },
         { "n", "zo", "fold.open", desc = "Open fold under cursor", ft = "NeogitStatus", when = "" },
-        --   gitcommit
         { "ni", "<C-C><C-C>", "accept", desc = "Submit", ft = { "gitcommit", "gitrebase" }, when = "" },
         { "ni", "<C-C><C-K>", "close", desc = "Abort", ft = { "gitcommit", "gitrebase" }, when = "" },
         { "n", "<M-n>", "change.newer", desc = "Next Message", ft = "gitcommit", when = "" },
@@ -178,7 +155,6 @@ return {
         { "n", "<M-r>", "refresh", desc = "Reset Message", ft = "gitcommit", when = "" },
         { "n", "ZQ", "close", desc = "Abort", ft = { "gitcommit", "gitrebase" }, when = "" },
         { "n", "ZZ", "accept", desc = "Submit", ft = { "gitcommit", "gitrebase" }, when = "" },
-        --   gitrebase
         { "n", "<C-A>", "increment", desc = "Cycle Rebase Command", ft = "gitrebase", when = "" },
         { "n", "<C-X>", "decrement", desc = "Cycle Rebase Command Backwards", ft = "gitrebase", when = "" },
         { "n", "b", "pause", desc = "Break", ft = "gitrebase", when = "" },
@@ -192,7 +168,6 @@ return {
         { "n", "s", "join", desc = "Squash", ft = "gitrebase", when = "" },
         { "n", "x", "terminal", desc = "Exec", ft = "gitrebase", when = "" },
         -- gitsigns blame window
-        --   gitsigns-blame
         { "n", "<CR>", "choose", desc = "Open Blame Context Menu", ft = "gitsigns-blame", when = "Open blame context menu" },
         { "n", "R", "blame.all", "blue", desc = "Reblame At Commit Parent", ft = "gitsigns-blame", when = "Reblame at commit parent" },
         { "n", "S", "show", "blue", desc = "Show Commit In A New Tab", ft = "gitsigns-blame", when = "Show commit in a new tab" },
@@ -245,7 +220,6 @@ return {
         { "n", "2d", "conflict.theirs", child = "o", desc = "Incoming", when = "Get hunk from incoming (2do)" },
         { "n", "3", "conflict.ours", child = "do", desc = "Current", when = "Get hunk from current (3do)" },
         { "n", "3d", "conflict.ours", child = "o", desc = "Current", when = "Get hunk from current (3do)" },
-        --   codediff-explorer
         { "n", "<2-LeftMouse>", "choose", "azure", desc = "Select File", ft = { "codediff-explorer", "codediff-history" }, when = "Select file" },
         { "n", "<CR>", "choose", desc = "Select/Toggle Entry", ft = { "codediff-explorer", "codediff-history" }, when = "Select/toggle entry" },
         { "n", "K", "hover", desc = "Show Full Path", ft = "codediff-explorer", when = "Show full path" },
@@ -264,14 +238,11 @@ return {
         { "n", "za", "fold.toggle", desc = "Toggle Fold", ft = { "codediff-explorer", "codediff-history" }, when = "Toggle fold" },
         { "n", "zc", "fold.close", desc = "Close Fold", ft = { "codediff-explorer", "codediff-history" }, when = "Close fold" },
         { "n", "zo", "fold.open", desc = "Open Fold", ft = { "codediff-explorer", "codediff-history" }, when = "Open fold" },
-        --   codediff-help
         { "n", "<Esc>", "close", desc = "Close Help", ft = { "codediff-help", "grug-far-help" }, when = "" },
         { "n", "g?", "close", desc = "Close Help", ft = "codediff-help", when = "" },
         { "n", "q", "close", desc = "Close Help", ft = { "codediff-help", "grug-far-help" }, when = "" },
-        --   codediff-history
         { "n", "R", "refresh", desc = "Refresh History", ft = "codediff-history", when = "Refresh history" },
         -- oil
-        --   oil
         { "nxos", "<C-P>", "preview", desc = "Open The Entry Under The Cursor In A Preview Window, Or Close The Preview Window If Already Open", ft = "oil", when = "Open the entry under the cursor in a preview window, or close the preview window if already open" },
         { "nxos", "<C-S>", "split.v", desc = "Open In Vertical Split", ft = "oil", when = "Open the entry under the cursor { vertical = true }" },
         { "nxos", "<C-H>", "split.h", desc = "Open In Horizontal Split", ft = "oil", when = "Open the entry under the cursor { horizontal = true }" },
@@ -293,7 +264,6 @@ return {
         { "n", "i", "insert", desc = "Focus Input", when = "focus_input" },
         { "n", "<M-w>", "cycle", desc = "Cycle Picker Windows", when = "cycle_win" },
         { "n", "q", "close", desc = "Close Picker", when = "cancel" },
-        --   snacks_dashboard
         { "n", "c", "config", desc = "Config", ft = "snacks_dashboard", when = "Dashboard action" },
         { "n", "n", "new", desc = "New File", ft = "snacks_dashboard", when = "Dashboard action" },
         { "n", "r", "recent", desc = "Recent Files", ft = "snacks_dashboard", when = "Dashboard action" },
@@ -312,7 +282,6 @@ return {
         { "n", "9", "enter", desc = "Open Recent File Or Project", ft = "snacks_dashboard", when = "Dashboard action" },
         { "n", "0", "enter", desc = "Open Recent File Or Project", ft = "snacks_dashboard", when = "Dashboard action" },
         { "n", "<Esc>", "close", desc = "Close Dashboard", ft = "snacks_dashboard", when = "" },
-        --   snacks_input
         { "ni", "<CR>", "accept", desc = "Confirm", ft = "snacks_input", when = "cmp accept, confirm" },
         { "ni", "<Down>", "change.newer", desc = "Newer In History", ft = "snacks_input", when = "hist down" },
         { "ni", "<Up>", "change.older", desc = "Older In History", ft = "snacks_input", when = "hist up" },
@@ -321,9 +290,7 @@ return {
         { "i", "<C-W>", "word", "red", desc = "Delete Word Before Cursor", ft = "snacks_input", when = "<c-s-w>" },
         { "i", "<Tab>", "completion", desc = "Complete", ft = "snacks_input", when = "cmp select next, cmp" },
         { "i", "<Esc>", "escape", desc = "Normal Mode", ft = "snacks_input", when = "cmp close, stopinsert" },
-        --   snacks_notif_history
         { "n", "q", "close", desc = "Close", ft = { "snacks_notif_history", "dap-view-help", "dap-view-hover" }, when = "close" },
-        --   snacks_picker_input
         { "ni", "<Up>", "dir.up", desc = "Previous Item", ft = "snacks_picker_input", when = "list_up" },
         { "n", "<Esc>", "close", desc = "Close Picker", ft = { "snacks_picker_input", "snacks_picker_list" }, when = "cancel" },
         { "ni", "<C-F>", "scroll.down", "cyan", desc = "Scroll Preview Down", ft = "snacks_picker_input", when = "preview_scroll_down" },
@@ -399,7 +366,6 @@ return {
         { "ni", "<CR>", "accept", desc = "Close", ft = "snacks_picker_input", when = "close" },
         { "ni", "<CR>", "accept", desc = "Open Help", ft = "snacks_picker_input", when = "help" },
         { "ni", "<CR>", "accept", desc = "Put In Search Line", ft = "snacks_picker_input", when = "search" },
-        --   snacks_picker_list
         { "n", "<Up>", "dir.up", desc = "Previous Item", ft = "snacks_picker_list", when = "list_up" },
         { "n", "<C-F>", "scroll.down", "cyan", desc = "Scroll Preview Down", ft = "snacks_picker_list", when = "preview_scroll_down" },
         { "n", "?", "help", desc = "Toggle Keymap Help", ft = "snacks_picker_list", when = "toggle_help_list" },
@@ -462,12 +428,10 @@ return {
         { "n", "[g", "git", "blue", desc = "Previous Git Change", ft = "snacks_picker_list", when = "explorer_git_prev" },
         { "n", "[d", "diagnostic", desc = "Previous Diagnostic", ft = "snacks_picker_list", when = "explorer_diagnostic_prev" },
         { "n", "<Space>/", "search.grep", desc = "Grep In Directory", ft = "snacks_picker_list", when = "picker_grep" },
-        --   snacks_terminal
         { "n", "q", "close", desc = "Hide Terminal", ft = "snacks_terminal", when = "hide" },
         { "n", "gf", "gotofile", desc = "Go to file under cursor", ft = "snacks_terminal", when = "" },
         { "t", "<Esc>", "escape", "blue", desc = "Double Escape To Normal Mode", ft = "snacks_terminal", when = "Double escape to normal mode" },
         -- quickfix and location list (nvim-bqf)
-        --   qf
         { "n", "O", "gotofile", "cyan", desc = "Use `drop` To Open The Item, And Close Quickfix Window", ft = "qf", when = "Use `drop` to open the item, and close quickfix window" },
         { "n", "<C-V>", "split.v", desc = "Open The Item In Vertical Split", ft = "qf", when = "Open the item in vertical split" },
         { "n", "<2-LeftMouse>", "enter", desc = "Open The Item Under The Cursor", ft = "qf", when = "Open the item under the cursor" },
@@ -499,15 +463,12 @@ return {
         { "x", "<Tab>", "select.item", desc = "Toggle Multiple Signs In Visual Mode", ft = "qf", when = "Toggle multiple signs in visual mode" },
         { "xos", "'\"", "marks", desc = "Go To Last Selected Item In Quickfix Window", ft = "qf", when = "Go to last selected item in quickfix window" },
         -- command-line window and Vim script buffers, help, man
-        --   help
         { "n", "g==", "run", desc = "Run Code Block", ft = "help", when = "" },
-        --   man
         { "n", "k", "dir.up", desc = "Up (Display Line)", ft = "man", when = "" },
         { "n", "j", "dir.down", desc = "Down (Display Line)", ft = "man", when = "" },
         { "n", "<2-LeftMouse>", "docs", desc = "Open Man Page Under Cursor", ft = "man", when = "" },
         { "n", "q", "close", desc = "Close Man Page", ft = "man", when = "" },
         { "n", "gO", "outline", desc = "Table Of Contents", ft = "man", when = "" },
-        --   vim
         { "ni", "<Tab>", "completion", desc = "Complete Command", ft = "vim", when = "" },
         { "nx", "]\"", "comment.block", desc = "Next Comment Start", ft = { "vim", "sql" }, when = "" },
         { "nx", "][", "function", "cyan", desc = "Next Function End", ft = "vim", when = "" },
@@ -519,7 +480,6 @@ return {
         { "nxo", "]]", "terminal", "blue", desc = "Jump [count] Shell Prompts Forward", when = "Jump [count] shell prompts forward" },
         { "nxo", "[[", "terminal", "blue", desc = "Jump [count] Shell Prompts Backward", when = "Jump [count] shell prompts backward" },
         -- lazy.nvim and mason.nvim windows
-        --   lazy
         { "n", "<Bslash>i", "inspect", ft = "lazy", when = "Inspect Plugin" },
         { "n", "<Bslash>l", "log", desc = "Open Lazygit Log", ft = "lazy", when = "Open lazygit log" },
         { "n", "<Bslash>t", "terminal", desc = "Open Terminal In Plugin Dir", ft = "lazy", when = "Open terminal in plugin dir" },
@@ -551,7 +511,6 @@ return {
         { "n", "r", "discard", "orange", ft = "lazy", when = "Restore" },
         { "nx", "u", "refresh", desc = "Update A Plugin. This Will Also Update The Lockfile", ft = "lazy", when = "Update a plugin. This will also update the lockfile" },
         { "nx", "x", "package", "red", desc = "Delete A Plugin. WARNING: This Will Delete The Plugin Even If It Should Be Installed!", ft = "lazy" },
-        --   mason
         { "n", "1", "package", "blue", desc = "All Packages", ft = "mason", when = "" },
         { "n", "2", "lsp", desc = "LSP Servers", ft = "mason", when = "" },
         { "n", "3", "debug", "blue", desc = "DAP Adapters", ft = "mason", when = "" },
@@ -567,7 +526,6 @@ return {
         { "n", "i", "package", desc = "Install Package", ft = "mason", when = "" },
         { "n", "u", "refresh", desc = "Update Package", ft = "mason", when = "" },
         -- nvim-dap-view
-        --   dap-disassembly
         { "n", "B", "breakpoint", "blue", ft = { "dap-disassembly", "dap-repl", "dap-view", "dap-view-term" }, when = "Breakpoints" },
         { "n", "C", "terminal", "blue", ft = { "dap-disassembly", "dap-repl", "dap-view", "dap-view-term" }, when = "Console" },
         { "n", "D", "disassembly", ft = { "dap-disassembly", "dap-repl", "dap-view", "dap-view-term" }, when = "Disassembly" },
@@ -576,7 +534,6 @@ return {
         { "n", "S", "variables", ft = { "dap-disassembly", "dap-repl", "dap-view", "dap-view-term" }, when = "Scopes" },
         { "n", "T", "callstack", ft = { "dap-disassembly", "dap-repl", "dap-view", "dap-view-term" }, when = "Threads" },
         { "n", "W", "watch", "blue", ft = { "dap-disassembly", "dap-repl", "dap-view", "dap-view-term" }, when = "Watches" },
-        --   dap-repl
         { "i", "<Down>", "dir.down", desc = "Next Command", ft = "dap-repl", when = "" },
         { "i", "<Up>", "dir.up", desc = "Previous Command", ft = "dap-repl", when = "" },
         { "n", "<CR>", "run", desc = "Run Default Action", ft = "dap-repl", when = "" },
@@ -588,7 +545,6 @@ return {
         { "n", "g?", "help", desc = "Show Help", ft = { "dap-repl", "dap-view", "dap-view-term" }, when = "show help" },
         { "n", "o", "choose", desc = "Choose Action", ft = "dap-repl", when = "" },
         { "n", "q", "close", desc = "Close Window", ft = { "dap-repl", "dap-view", "dap-view-term" }, when = "" },
-        --   dap-view
         { "n", "s", "breakpoint.cond", desc = "Set Condition", ft = "dap-view", when = "set condition" },
         { "n", "<C-W><CR>", "gotofile", desc = "Force Jump", ft = "dap-view", when = "force jump" },
         { "n", "<2-LeftMouse>", "gotofile", desc = "Jump To Breakpoint", ft = "dap-view", when = "jump to breakpoint" },
@@ -614,17 +570,12 @@ return {
         { "n", "d", "delete", desc = "Delete Expression", ft = "dap-view", when = "delete expression" },
         { "n", "e", "change", desc = "Edit Expression", ft = "dap-view", when = "edit expression" },
         { "n", "i", "watch", desc = "Insert Expression", ft = "dap-view", when = "insert expression" },
-        --   dap-view-help
-        --   dap-view-hover
-        --   dap-view-term
         { "n", "[s", "debug", "blue", desc = "Go To Prev Session", ft = "dap-view-term", when = "go to prev session" },
         { "n", "]s", "debug", "blue", desc = "Go To Next Session", ft = "dap-view-term", when = "go to next session" },
         -- overseer
-        --   OverseerForm
         { "i", "<CR>", "accept", desc = "Confirm Field", ft = "OverseerForm", when = "" },
         { "ni", "<C-C>", "close", desc = "Cancel", ft = "OverseerForm", when = "" },
         { "n", "q", "close", desc = "Cancel", ft = "OverseerForm", when = "" },
-        --   OverseerList
         { "nxos", "<C-E>", "args", desc = "Edit Task", ft = "OverseerList", when = "Edit task" },
         { "nxos", "<C-F>", "window", "azure", desc = "Open Task Output In Float", ft = "OverseerList", when = "Open task output in float" },
         { "nxos", "<C-J>", "scroll.down", "purple", desc = "Scroll Down In The Task Output Window", ft = "OverseerList", when = "Scroll down in the task output window" },
@@ -643,7 +594,6 @@ return {
         { "nxos", "q", "close", desc = "Close Task List", ft = "OverseerList", when = "Close task list" },
         { "nxos", "{", "task", "cyan", desc = "Jump To Previous Task", ft = "OverseerList", when = "Jump to previous task" },
         { "nxos", "}", "task", "blue", desc = "Jump To Next Task", ft = "OverseerList", when = "Jump to next task" },
-        --   OverseerOutput
         { "n", "A", "send", desc = "Send Input To Task", ft = "OverseerOutput", when = "" },
         { "n", "I", "send", desc = "Send Input To Task", ft = "OverseerOutput", when = "" },
         { "n", "O", "send", desc = "Send Input To Task", ft = "OverseerOutput", when = "" },
@@ -651,7 +601,6 @@ return {
         { "n", "i", "send", desc = "Send Input To Task", ft = "OverseerOutput", when = "" },
         { "n", "o", "send", desc = "Send Input To Task", ft = "OverseerOutput", when = "" },
         -- grug-far
-        --   grug-far
         { "n", "<Bslash>a", "history", "green", ft = "grug-far", when = "History Add" },
         { "n", "<Bslash>b", "stop", ft = "grug-far", when = "Abort" },
         { "n", "<Bslash>e", "swap", ft = "grug-far", when = "Swap Engine" },
@@ -679,11 +628,8 @@ return {
         { "n", "g?", "help", ft = "grug-far", when = "Help" },
         { "n", "o", "emptyline.below", desc = "Open Line Below (Input-Aware)", ft = "grug-far", when = "" },
         { "nxs", "p", "paste", desc = "Paste After (Input-Aware)", ft = "grug-far", when = "" },
-        --   grug-far-help
-        --   grug-far-history
         { "n", "<CR>", "choose", desc = "Pick History Entry", ft = "grug-far-history", when = "Pick history entry" },
         -- vim-dadbod-ui and sql buffers
-        --   dbout
         { "n", "<C-C>", "stop", desc = "Cancel Query", ft = "dbout", when = "" },
         { "n", "<C-]>", "definition", desc = "Jump To Foreign Key", ft = "dbout", when = "" },
         { "n", "R", "refresh", desc = "Reload Result", ft = "dbout", when = "" },
@@ -693,7 +639,6 @@ return {
         { "n", "vic", "select", desc = "Select Cell Value", ft = "dbout", when = "" },
         { "n", "yh", "copy", desc = "Yank Header", ft = "dbout", when = "" },
         { "o", "ic", "database", "purple", desc = "Cell Value", ft = "dbout", when = "" },
-        --   dbui
         { "n", "<2-LeftMouse>", "fold.toggle", desc = "Open / Toggle Node", ft = "dbui", when = "" },
         { "n", "<C-J>", "seq.last", desc = "Last Sibling", ft = "dbui", when = "" },
         { "n", "<C-K>", "seq.first", desc = "First Sibling", ft = "dbui", when = "" },
@@ -711,7 +656,6 @@ return {
         { "n", "o", "fold.toggle", desc = "Open / Toggle Node", ft = "dbui", when = "" },
         { "n", "q", "close", desc = "Close DB UI", ft = "dbui", when = "" },
         { "n", "r", "rename", desc = "Rename Item", ft = "dbui", when = "" },
-        --   sql
         { "i", "<C-C>L", "completion.sql", desc = "Complete Column List (Alias)", ft = "sql", when = "" },
         { "i", "<C-C>R", "completion.sql", desc = "Complete (Reset Cache)", ft = "sql", when = "" },
         { "i", "<C-C>T", "completion.sql", desc = "Complete Type", ft = "sql", when = "" },
@@ -738,7 +682,6 @@ return {
         { "nx", "[[", "class", desc = "Previous BEGIN", ft = "sql", when = "" },
         { "nx", "]]", "class", desc = "Next BEGIN", ft = "sql", when = "" },
         -- kulala response window
-        --   kulala_ui
         { "nxsi", "<S-CR>", "send", desc = "Open WS Message Input (Body View) / Send From Input Overlay", ft = "kulala_ui", when = "Open WS message input (body view) / send from input overlay" },
         { "n", "<Bar>", "swap", desc = "Toggle Split/Float", ft = "kulala_ui", when = "Toggle split/float" },
         { "n", "<C-C>", "stop", desc = "Interrupt Requests", ft = "kulala_ui", when = "also: CLose WS connection" },
@@ -760,7 +703,6 @@ return {
         { "n", "g?", "info", desc = "Show News", ft = "kulala_ui", when = "Show news" },
         { "n", "s", "picker", desc = "Search Responses", ft = "kulala_ui", when = "Search responses" },
         -- sidekick terminal
-        --   sidekick_terminal
         { "nt", "<C-.>", "window.hide", desc = "Hide The Terminal Window", ft = "sidekick_terminal", when = "hide the terminal window" },
         { "nt", "<C-B>", "buffer", "purple", desc = "Open Buffer Picker", ft = "sidekick_terminal", when = "open buffer picker" },
         { "nt", "<C-F>", "search.files", "azure", desc = "Open File Picker", ft = "sidekick_terminal", when = "open file picker" },
@@ -774,12 +716,10 @@ return {
         { "t", "<C-P>", "prompt", desc = "Insert Prompt Or Context", ft = "sidekick_terminal", when = "insert prompt or context" },
         { "t", "<C-Q>", "escape", "blue", desc = "Enter Normal Mode", ft = "sidekick_terminal", when = "enter normal mode" },
         -- Neovim's runtime ftplugins for ruby, rust and go
-        --   go
         { "nxos", "[[", "class", desc = "Previous Top-Level Start", ft = "go", when = "" },
         { "nxos", "]]", "class", desc = "Next Top-Level Start", ft = "go", when = "" },
         { "nxos", "[]", "class", "cyan", desc = "Previous Top-Level End", ft = "go", when = "" },
         { "nxos", "][", "class", "cyan", desc = "Next Top-Level End", ft = "go", when = "" },
-        --   ruby
         { "n", "<C-]>", "tag", "blue", desc = "Jump To Tag", ft = "ruby", when = "" },
         { "n", "g<C-]>", "tag", "blue", desc = "Jump To Tag Or Pick", ft = "ruby", when = "" },
         { "n", "<C-W>]", "tag", "azure", desc = "Jump To Tag In Split", ft = "ruby", when = "" },
@@ -803,7 +743,6 @@ return {
         { "xo", "im", "method", "purple", desc = "Inside Method", ft = "ruby", when = "" },
         { "xo", "aM", "class", "purple", desc = "Around Class Or Module", ft = "ruby", when = "" },
         { "xo", "iM", "class", "purple", desc = "Inside Class Or Module", ft = "ruby", when = "" },
-        --   rust
         { "nxo", "[[", "class", desc = "Previous Top-Level Block", ft = "rust", when = "" },
         { "nxo", "]]", "class", desc = "Next Top-Level Block", ft = "rust", when = "" },
     },
