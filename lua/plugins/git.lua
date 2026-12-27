@@ -126,7 +126,11 @@ return {
             remap("n", "<Leader>gp", "<Cmd>Gitsigns preview_hunk<CR>", { desc = "Preview Hunk" })
             remap("n", "<Leader>gr", "<Cmd>Gitsigns reset_hunk<CR>", { desc = "Reset Hunk" })
             remap("n", "<Leader>gs", "<Cmd>Gitsigns stage_hunk<CR>", { desc = "Stage Hunk" })
-            remap("n", "<Leader>gt", "<Cmd>Gitsigns toggle_word_diff<CR>", { desc = "Toggle Word Diff" })
+            Snacks.toggle.new({
+                name = "Word Diff",
+                get = function() return require("gitsigns.config").config.word_diff end,
+                set = function(state) require("gitsigns").toggle_word_diff(state) end,
+            }):map("<Leader>gt", { desc = "Toggle Word Diff" })
             remap("n", "<Leader>gu", "<Cmd>Gitsigns undo_stage_hunk<CR>", { desc = "Undo Stage Hunk" })
             remap("v", "<Leader>gs", "<Cmd>Gitsigns stage_hunk<CR>", { desc = "Stage Hunk" })
             remap("v", "<Leader>gu", "<Cmd>Gitsigns undo_stage_hunk<CR>", { desc = "Undo Stage Hunk" })

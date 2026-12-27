@@ -41,7 +41,7 @@ return {
         ft = "markdown", -- Fix for jupytext
         -- stylua: ignore
         keys = {
-            { "<Leader>lI", function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end, desc = "Toggle Inlay Hints" },
+            { "<Leader>lI", function() Snacks.toggle.get("lsp_inlay_hints"):toggle() end, desc = "Toggle Inlay Hints" },
 
             { "ga", function() vim.lsp.buf.code_action() end, desc = "Code Action" },
             { "gh", function() vim.lsp.buf.hover({ border = "rounded" }) end, desc = "Hover Documentation" },
@@ -63,7 +63,7 @@ return {
             { "<Leader>ls", function() Snacks.picker.lsp_workspace_symbols() end, desc = "Workspace Symbols" },
             { "<Leader>lt", function() vim.lsp.buf.typehierarchy("supertypes") end, desc = "Supertypes" },
             { "<Leader>lT", function() vim.lsp.buf.typehierarchy("subtypes") end, desc = "Subtypes" },
-            { "<Leader>ll", function() vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled()) end, desc = "Toggle Code Lens" },
+            { "<Leader>ll", function() Snacks.toggle.get("lsp_code_lens"):toggle() end, desc = "Toggle Code Lens" },
             { "<Leader>lL", function() vim.lsp.codelens.run() end, desc = "Run Code Lens" },
 
             { "<Leader>lR", function() vim.lsp.buf.code_action({ context = { only = { "refactor" } } }) end, desc = "Refactor", mode = { "n", "x" } },

@@ -66,9 +66,17 @@ return {
         },
         config = function(_, opts)
             require("render-markdown").setup(opts)
-            vim.keymap.set("n", "<Leader>MR", function()
-                require("render-markdown").toggle()
-            end, { desc = "Toggle Markdown Render" })
+            Snacks.toggle
+                .new({
+                    name = "Markdown Render",
+                    get = function()
+                        return require("render-markdown").get()
+                    end,
+                    set = function(state)
+                        require("render-markdown").set(state)
+                    end,
+                })
+                :map("<Leader>MR", { desc = "Toggle Markdown Render" })
         end,
     },
 

@@ -59,7 +59,7 @@ return {
                 opts.transparent_background = not catppuccin.options.transparent_background
                 catppuccin.setup(opts)
                 vim.cmd.colorscheme("catppuccin")
-                vim.cmd("edit")
+                pcall(vim.cmd, "edit") -- refresh only; fails on unnamed or modified buffers
             end
             vim.api.nvim_create_user_command("Transparency", transparency, {})
 
@@ -93,13 +93,6 @@ return {
             catppuccin.setup(opts)
 
             vim.cmd.colorscheme("catppuccin")
-
-            vim.keymap.set(
-                "n",
-                "<Leader>T",
-                "<Cmd>Transparency<CR>",
-                { desc = "Toggle Transparent Background" }
-            )
         end,
     },
 

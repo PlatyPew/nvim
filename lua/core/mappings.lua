@@ -34,22 +34,67 @@ remap({ "n", "x" }, ";", ":")
 remap("n", "<Leader>bo", "<Cmd>enew<CR>", { desc = "Open New Buffer" })
 
 -- Quickfix lists
-remap("n", "<Leader>qo", function()
-    local function quickfix_open()
-        for _, win in ipairs(vim.fn.getwininfo()) do
-            if win.quickfix == 1 then
-                return true
+Snacks.toggle
+    .new({
+        name = "Quickfix List",
+        get = function()
+            for _, win in ipairs(vim.fn.getwininfo()) do
+                if win.quickfix == 1 then
+                    return true
+                end
             end
-        end
-        return false
-    end
+            return false
+        end,
+        set = function(state)
+            vim.cmd(state and "copen" or "cclose")
+        end,
+    })
+    :map("<Leader>qo", { desc = "Toggle Quickfix List" })
 
-    if quickfix_open() then
-        vim.cmd("cclose")
-    else
-        vim.cmd("copen")
-    end
-end, { desc = "Toggle Quickfix List" })
+-- :Transparency is defined by the catppuccin spec (lua/plugins/colours.lua)
+if vim.fn.exists(":Transparency") == 2 then
+    Snacks.toggle
+        .new({
+            name = "Transparent Background",
+            get = function()
+                return require("catppuccin").options.transparent_background
+            end,
+            set = function()
+                vim.cmd.Transparency() -- flips from the same state `get` reads
+            end,
+        })
+        :map("<Leader>T", { desc = "Toggle Transparent Background" })
+end
+
+-- LSP toggles. lazy.nvim owns these keys (lua/plugins/lsp.lua), so `map` is a
+-- no-op here and :map() only registers the which-key label.
+local function lazy_owned() end
+Snacks.toggle
+    .new({
+        id = "lsp_inlay_hints",
+        name = "Inlay Hints",
+        map = lazy_owned,
+        get = function()
+            return vim.lsp.inlay_hint.is_enabled()
+        end,
+        set = function(state)
+            vim.lsp.inlay_hint.enable(state)
+        end,
+    })
+    :map("<Leader>lI")
+Snacks.toggle
+    .new({
+        id = "lsp_code_lens",
+        name = "Code Lens",
+        map = lazy_owned,
+        get = function()
+            return vim.lsp.codelens.is_enabled()
+        end,
+        set = function(state)
+            vim.lsp.codelens.enable(state)
+        end,
+    })
+    :map("<Leader>ll")
 remap("n", "<Leader>qh", "<Cmd>cfirst<CR>", { desc = "First Quickfix Item" })
 remap("n", "<Leader>qj", "<Cmd>cnext<CR>", { desc = "Next Quickfix Item" })
 remap("n", "<Leader>qk", "<Cmd>cprevious<CR>", { desc = "Previous Quickfix Item" })
