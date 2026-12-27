@@ -32,6 +32,9 @@ opt.updatetime = 50
 opt.whichwrap = "b,s,<,>,h,l"
 opt.wrap = true
 opt.showcmdloc = "statusline"
+opt.showtabline = 2 -- reserve lualine's tabline row so the early paint does not shift down
+opt.tabline = " " -- blank until lualine fills it
+opt.signcolumn = "yes" -- always reserved, so gitsigns/diagnostic signs do not shift the text right
 opt.undodir = fn.stdpath("cache") .. "/undotree"
 opt.undofile = true
 
@@ -91,3 +94,22 @@ function _G.qftf(info)
 end
 
 opt.qftf = "{info -> v:lua._G.qftf(info)}"
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+    once = true,
+    callback = function(ev)
+        if vim.v.vim_did_enter == 1 then
+            return
+        end
+        -- same jump as the last_loc autocmd, so the first frame is not at line 1
+        local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
+        if
+            mark[1] > 0
+            and mark[1] <= vim.api.nvim_buf_line_count(ev.buf)
+            and vim.filetype.match({ buf = ev.buf }) ~= "gitcommit"
+        then
+            pcall(vim.api.nvim_win_set_cursor, 0, mark)
+        end
+        vim.cmd.redraw()
+    end,
+})
