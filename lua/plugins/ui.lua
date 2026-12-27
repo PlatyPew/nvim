@@ -163,6 +163,7 @@ return {
             { "<leader>nh", function() Snacks.notifier.show_history() end, desc = "Show Notifications History" },
         },
         opts = {
+            indent = { enabled = true },
             input = { enabled = true },
             notifier = { enabled = true, timeout = 3000 },
             dashboard = {
