@@ -126,6 +126,19 @@ return {
             local wk = require("which-key")
             wk.setup(opts)
 
+            -- icons and display labels come from lua/core/whichkey/registry/*.lua
+            local ok, reg = pcall(require, "core.whichkey")
+            local err = not ok and reg or nil
+            -- must never throw: three of the specs below create keymaps
+            local function icon(lhs)
+                local found, value = pcall(function()
+                    return ok and reg.inline("n", lhs) or nil
+                end)
+                err = err or (not found and value) or nil
+                return found and value or nil
+            end
+
+            -- stylua: ignore
             wk.add({
                 { "<Leader>D", group = "Docs" },
                 { "<Leader>R", group = "Sniprun" },
@@ -138,13 +151,13 @@ return {
                 { "<Leader>gx", group = "Conflict" },
                 {
                     { "<Leader>i", group = "Installers" },
-                    { "<Leader>il", "<Cmd>Lazy<CR>", desc = "Plugin Manager" },
-                    { "<Leader>im", "<Cmd>Mason<CR>", desc = "LSP Installer" },
+                    { "<Leader>il", "<Cmd>Lazy<CR>", desc = "Plugin Manager", icon = icon("<Leader>il") },
+                    { "<Leader>im", "<Cmd>Mason<CR>", desc = "LSP Installer", icon = icon("<Leader>im") },
                 },
                 { "<Leader>j", group = "Molten" },
                 {
                     { "<Leader>l", group = "LSP", mode = { "n", "v" } },
-                    { "<Leader>lr", vim.lsp.buf.rename, desc = "Rename" },
+                    { "<Leader>lr", vim.lsp.buf.rename, desc = "Rename", icon = icon("<Leader>lr") },
                 },
                 { "<Leader>n", group = "Notifier" },
                 { "<Leader>r", group = "Overseer" },
@@ -153,6 +166,18 @@ return {
                 { "<Leader>j", group = "Molten", mode = "v" },
                 { "<Leader>r", group = "Sniprun", mode = "v" },
             })
+
+            if ok then
+                local applied, apply_err = pcall(function()
+                    reg.apply()
+                end)
+                err = err or (not applied and apply_err) or nil
+            end
+            if err then
+                vim.schedule(function()
+                    vim.notify("which-key registry: " .. tostring(err), vim.log.levels.WARN)
+                end)
+            end
         end,
     },
 

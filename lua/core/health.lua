@@ -56,6 +56,18 @@ function M.check()
 
     start("Check terminal emulator")
     check_terminal_emulator()
+
+    -- a broken audit.lua is one error line, not the end of this report
+    local loaded, audit = pcall(require, "core.whichkey.audit")
+    if loaded then
+        loaded, audit = pcall(function()
+            audit.health()
+        end)
+    end
+    if not loaded then
+        start("which-key icon registry")
+        vim.health.error("the audit did not run: " .. tostring(audit))
+    end
 end
 
 return M
