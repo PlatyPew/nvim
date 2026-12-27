@@ -6,7 +6,7 @@
 --   desc     shown in place of the keymap's own description; no mapping is touched
 -- keys: default mappings Neovim creates.
 --   { "n", "Y", "copy", "azure", desc = "Yank To Line End" },
--- labels: which-key's preset labels. Only an lhs listed in ../presets.lua may have one, it needs
+-- labels: which-key's preset labels. Only an lhs which-key presets may have one, it needs
 -- desc (restate which-key's label), and every preset lhs with any row needs one.
 --   { "n", "zm", "fold.more", desc = "Fold more" },
 --   preset = true  keeps the row behind a described keymap, as which-key does for its own

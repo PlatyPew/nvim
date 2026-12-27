@@ -11,7 +11,6 @@
 -- Nothing shows until the keymap exists.
 -- xo a and i have two rows each. The one with desc restates which-key's own group name, which
 -- shows until mini.ai maps the key (first file read); without it the popup counts the keys.
--- The audit lists that row as never seen once a file is open. Keep it.
 -- stylua: ignore
 return {
     keys = {

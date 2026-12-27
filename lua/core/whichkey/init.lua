@@ -1,8 +1,7 @@
 -- which-key icon registry: one display-only spec per (mode, lhs).
--- Rows live in registry/*.lua and name a concept; concepts.lua names its glyph and colour.
+-- Rows live in registry/*.lua and name a concept; concepts.lua holds its glyph and colour.
 -- Invariants: no spec carries an rhs; the always-present label form is kept only for an lhs that
--- which-key itself presets in this session (asked of which-key, not of presets.lua); nothing here
--- may throw into which-key.
+-- which-key itself presets in this session; nothing here may throw into which-key.
 local M = {}
 
 local FILES = { "groups", "config", "plugins", "builtin", "scoped" }
@@ -27,30 +26,16 @@ local function load_table(name)
 end
 
 local concepts = load_table("concepts")
-local glyphs = load_table("glyphs")
 
 --- "<leader>gs" and "<Leader>gs" are the same key
 local function id(mode, lhs)
     return mode .. " " .. vim.fn.keytrans(vim.keycode(lhs))
 end
 
---- GENERATED list of every lhs which-key always shows (preset leaves), per mode. For the lint and
---- the audit only: what is applied depends on which-key's live presets (is_preset).
-local presets = {}
-for mode, list in pairs(load_table("presets")) do
-    if type(mode) == "string" and type(list) == "table" then
-        for _, lhs in ipairs(list) do
-            if type(lhs) == "string" then
-                presets[id(mode, lhs)] = true
-            end
-        end
-    end
-end
-
 --- Never an empty or blank icon: a missing concept or glyph gives nil, so the item inherits.
 function M.icon(concept, colour)
     local c = concepts[concept]
-    local glyph = type(c) == "table" and glyphs[c[1]]
+    local glyph = type(c) == "table" and c[1]
     if type(glyph) == "string" and vim.trim(glyph) ~= "" then
         colour = colour or c[2]
         if type(colour) ~= "string" then
@@ -125,6 +110,13 @@ local function add_row(name, section, r)
         or type(r[3]) ~= "string"
     then
         return problem("registry.%s: malformed row in %s", name, section)
+    end
+    if type(r.ft) == "table" then
+        -- one row for several filetypes: the same row once per filetype
+        for _, ft in ipairs(r.ft) do
+            add_row(name, section, setmetatable({ ft = ft }, { __index = r }))
+        end
+        return
     end
     for _, field in ipairs({ "desc", "when", "when_prefix", "ft", "child" }) do
         if r[field] ~= nil and type(r[field]) ~= "string" then
@@ -319,7 +311,7 @@ function M.warn()
     end
     warned = true
     vim.schedule(function()
-        local msg = ("which-key registry: %d problem(s), first: %s (:checkhealth core)"):format(
+        local msg = ("which-key registry: %d problem(s), first: %s"):format(
             #M.problems,
             M.problems[1]
         )
@@ -340,58 +332,9 @@ function M.apply()
     M.warn()
 end
 
--- for audit.lua
-M.id, M.presets, M.concepts = id, presets, concepts
-
---- The row shown for (mode, lhs) in the current buffer, or nil. Never throws.
-function M.resolve(mode, lhs)
-    local ok, row = pcall(function()
-        return pick(mode, lhs, id(mode, lhs))
-    end)
-    return ok and row or nil
-end
-
---- :WkAudit, :WkIcons and :WkSync load their module on first use.
-local function commands()
-    local function run(module, fn)
-        return function(cmd)
-            require("core.whichkey." .. module)[fn](cmd)
-        end
-    end
-    local function complete(words, then_file)
-        return function(lead, line, pos)
-            -- past the first argument of :WkSync comes a path
-            local typed = line:sub(1, pos):match("Wk%a+!?%s+(.*)$") or ""
-            if then_file and typed:find("%S%s") then
-                return vim.fn.getcompletion(lead, "file")
-            end
-            return vim.tbl_filter(function(word)
-                return word:sub(1, #lead) == lead
-            end, words)
-        end
-    end
-    local command = vim.api.nvim_create_user_command
-    command("WkAudit", run("audit", "command"), {
-        bang = true,
-        desc = "Audit the which-key icon registry (! also saves a description snapshot)",
-    })
-    command("WkIcons", run("audit", "icons"), {
-        nargs = "*",
-        complete = complete({ "colour", "name" }),
-        desc = "Show every which-key icon concept in its colours (a directory: rows to read)",
-    })
-    command("WkSync", run("sync", "command"), {
-        nargs = "*",
-        complete = complete({ "all", "glyphs", "presets", "check" }, true),
-        desc = "Regenerate and lint the which-key icon registry",
-    })
-end
-
-for what, fn in pairs({ load = load, commands = commands }) do
-    local ok, err = pcall(fn)
-    if not ok then
-        problem("%s: %s", what, tostring(err))
-    end
+local ok, err = pcall(load)
+if not ok then
+    problem("load: %s", tostring(err))
 end
 
 return M
