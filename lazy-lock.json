@@ -32,7 +32,7 @@
   "mini.surround": { "branch": "main", "commit": "77f376bdebb3440ad13bc40b48062b29bccb7577" },
   "molten-nvim": { "branch": "main", "commit": "bedea63819c618e007e7c40059fc6e72d598c8df" },
   "neogen": { "branch": "main", "commit": "23e7e9f883d01289ebd90e98025acc860ea26366" },
-  "neogit": { "branch": "master", "commit": "c0f10e534b0f64518a445d35833b9bc95c224224" },
+  "neogit": { "branch": "master", "commit": "cb3e8f74556f816341d5f4525aad596d228d52bd" },
   "noice.nvim": { "branch": "main", "commit": "7bfd942445fb63089b59f97ca487d605e715f155" },
   "none-ls-extras.nvim": { "branch": "main", "commit": "9a8b8a9aeb43382e5aaf49b00b7cfb5d42d32118" },
   "none-ls.nvim": { "branch": "main", "commit": "838f6f9df491bf0d3e5afc91866a052ed5d6e680" },
