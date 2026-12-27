@@ -378,6 +378,7 @@ function M.run()
         F.rows = F.rows + 1
         if not used[row] and (row.ft == nil or seen_ft[row.ft]) then
             local scope = row.ft and (" ft=" .. row.ft) or ""
+            scope = scope .. (row.child and (" child=" .. quote(row.child)) or "")
             scope = scope .. (row.when and (" when=" .. quote(row.when)) or "")
             add(list, "%s %s (%s%s)", row.mode, row.lhs, row.section, scope)
         end

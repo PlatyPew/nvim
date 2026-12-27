@@ -74,20 +74,35 @@ local function matches(row, desc)
     return true
 end
 
---- Which row describes (mode, lhs) in the current buffer, right now?
-local function pick(mode, lhs, key)
+--- The keymap on lhs in the current buffer; {} when there is none.
+local function keymap(mode, lhs)
     local km = vim.fn.maparg(lhs, mode, false, true)
     if km.desc and km.desc:find("which-key-trigger", 1, true) then
-        km = {} -- which-key's own trigger keymap is not a mapping
+        return {} -- which-key's own trigger keymap is not a mapping
     end
+    return km
+end
+
+--- Which row describes (mode, lhs) in the current buffer, right now?
+local function pick(mode, lhs, key)
+    local km = keymap(mode, lhs)
+    local ft = vim.bo.filetype
     if not next(km) then
+        -- a prefix: a `child` row names it while that key under it is buffer-local here
+        for _, r in ipairs(M.scoped[key] or {}) do
+            if r.child and r.child ~= "" and (r.ft == nil or r.ft == ft) then
+                local c = keymap(mode, lhs .. r.child)
+                if c.buffer == 1 and matches(r, c.desc) then
+                    return r
+                end
+            end
+        end
         return M.labels[key] or M.keys[key] -- nothing mapped here: the builtin meaning
     end
     local row
     if km.buffer == 1 then
-        local ft = vim.bo.filetype
         for _, r in ipairs(M.scoped[key] or {}) do
-            if (r.ft == nil or r.ft == ft) and matches(r, km.desc) then
+            if not r.child and (r.ft == nil or r.ft == ft) and matches(r, km.desc) then
                 row = r
                 break
             end
@@ -111,7 +126,7 @@ local function add_row(name, section, r)
     then
         return problem("registry.%s: malformed row in %s", name, section)
     end
-    for _, field in ipairs({ "desc", "when", "when_prefix", "ft" }) do
+    for _, field in ipairs({ "desc", "when", "when_prefix", "ft", "child" }) do
         if r[field] ~= nil and type(r[field]) ~= "string" then
             return problem("registry.%s: %s must be a string on %s", name, field, r[2])
         end
@@ -138,6 +153,7 @@ local function add_row(name, section, r)
                 ft = r.ft,
                 when = r.when,
                 when_prefix = r.when_prefix,
+                child = section == "scoped" and r.child or nil,
                 section = section,
             }
             local dup = false

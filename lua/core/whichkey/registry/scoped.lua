@@ -10,6 +10,10 @@
 --   when_prefix = "blink.cmp:"  the start of the keymap's description
 --   { "xo", "[m", "method", desc = "Previous Method Start", ft = "python" },
 --   { "n", "gnd", "definition", when = "Go to definition" },
+-- A row with child names a prefix that has no keymap of its own. It is used while the key
+-- lhs .. child is buffer-local; when and when_prefix are then matched against that key's
+-- description. It needs desc (the name). In every other buffer the prefix shows its other row.
+--   { "n", "<Leader>h", "diff", desc = "Hunk", child = "s", when = "Stage hunk under cursor" },
 -- stylua: ignore
 return {
     scoped = {},
