@@ -1,9 +1,3 @@
-local wk = require("which-key")
-
-wk.add({
-    { "<Leader>h", name = "Kulala" },
-}, { mode = "n", prefix = "<Leader>" })
-
 -- stylua: ignore start
 local remap = vim.keymap.set
 remap("n", "[h", function() require("kulala").jump_prev() end, { desc = "Previous HTTP Request" })

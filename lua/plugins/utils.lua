@@ -119,7 +119,7 @@ return {
             preset = "modern",
             notify = false,
             icons = {
-                rules = false, -- TODO: Fix icons one day
+                rules = false, -- every icon comes from lua/core/whichkey
             },
         },
         config = function(_, opts)
@@ -138,33 +138,12 @@ return {
                 return found and value or nil
             end
 
+            -- group names live in lua/core/whichkey/registry/groups.lua
             -- stylua: ignore
             wk.add({
-                { "<Leader>D", group = "Docs" },
-                { "<Leader>R", group = "Sniprun" },
-                { "<Leader>M", group = "Markdown" },
-                { "<Leader>a", group = "AI", mode = { "n", "v" } },
-                { "<Leader>b", group = "Buffers" },
-                { "<Leader>d", group = "DAP" },
-                { "<Leader>f", group = "Picker" },
-                { "<Leader>g", group = "Git", mode = { "n", "v" } },
-                { "<Leader>gx", group = "Conflict" },
-                {
-                    { "<Leader>i", group = "Installers" },
-                    { "<Leader>il", "<Cmd>Lazy<CR>", desc = "Plugin Manager", icon = icon("<Leader>il") },
-                    { "<Leader>im", "<Cmd>Mason<CR>", desc = "LSP Installer", icon = icon("<Leader>im") },
-                },
-                { "<Leader>j", group = "Molten" },
-                {
-                    { "<Leader>l", group = "LSP", mode = { "n", "v" } },
-                    { "<Leader>lr", vim.lsp.buf.rename, desc = "Rename", icon = icon("<Leader>lr") },
-                },
-                { "<Leader>n", group = "Notifier" },
-                { "<Leader>r", group = "Overseer" },
-                { "<Leader>q", group = "Quickfix" },
-
-                { "<Leader>j", group = "Molten", mode = "v" },
-                { "<Leader>r", group = "Sniprun", mode = "v" },
+                { "<Leader>il", "<Cmd>Lazy<CR>", desc = "Plugin Manager", icon = icon("<Leader>il") },
+                { "<Leader>im", "<Cmd>Mason<CR>", desc = "LSP Installer", icon = icon("<Leader>im") },
+                { "<Leader>lr", vim.lsp.buf.rename, desc = "Rename", icon = icon("<Leader>lr") },
             })
 
             if ok then
