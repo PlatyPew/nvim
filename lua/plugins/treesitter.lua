@@ -48,6 +48,37 @@ return {
     {
         "HiPhish/rainbow-delimiters.nvim",
         event = { "BufReadPost", "BufNewFile" },
+        config = function()
+            -- lazy.nvim fire FileType twice. Second attach slow, skip it
+            local lib = require("rainbow-delimiters.lib")
+            local fresh = {}
+            vim.g.rainbow_delimiters = {
+                condition = function(buf)
+                    local cur = lib.buffers[buf]
+                    if fresh[buf] and cur and cur.lang == vim.treesitter.language.get_lang(vim.bo[buf].ft) then
+                        return false
+                    end
+                    fresh[buf] = true
+                    vim.schedule(function()
+                        fresh[buf] = nil
+                    end)
+                    return true
+                end,
+            }
+
+            -- plugin get same range many times, big file freeze. Get once, keep.
+            -- Use plugin guts: check after plugin update
+            local mt = getmetatable(require("rainbow-delimiters.match-tree").assemble({ captures = {} }, {}))
+            local function range(tree)
+                tree.range = tree.range or { tree.match.container:range() }
+                return tree.range
+            end
+            mt.__lt = function(a, b)
+                local r, s = range(a), range(b)
+                return (r[1] < s[1] or r[1] == s[1] and r[2] <= s[2])
+                    and (r[3] > s[3] or r[3] == s[3] and r[4] >= s[4])
+            end
+        end,
     },
 
     {

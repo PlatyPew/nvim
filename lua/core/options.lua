@@ -32,9 +32,9 @@ opt.updatetime = 50
 opt.whichwrap = "b,s,<,>,h,l"
 opt.wrap = true
 opt.showcmdloc = "statusline"
-opt.showtabline = 2 -- reserve lualine's tabline row so the early paint does not shift down
-opt.tabline = " " -- blank until lualine fills it
-opt.signcolumn = "yes" -- always reserved, so gitsigns/diagnostic signs do not shift the text right
+opt.showtabline = 2 -- hold row for lualine, text no jump down
+opt.tabline = " " -- blank till lualine come
+opt.signcolumn = "yes" -- hold gutter, text no jump right
 opt.undodir = fn.stdpath("cache") .. "/undotree"
 opt.undofile = true
 
@@ -101,7 +101,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
         if vim.v.vim_did_enter == 1 then
             return
         end
-        -- same jump as the last_loc autocmd, so the first frame is not at line 1
+        -- go to last spot first, like last_loc
         local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
         if
             mark[1] > 0
@@ -111,5 +111,14 @@ vim.api.nvim_create_autocmd("BufReadPost", {
             pcall(vim.api.nvim_win_set_cursor, 0, mark)
         end
         vim.cmd.redraw()
+        -- first parse quit at 3 ms, colour come late. Let it finish, one frame only
+        vim.g._ts_force_sync_parsing = true
+        local ns = vim.api.nvim_create_namespace("first_ts_frame")
+        vim.api.nvim_set_decoration_provider(ns, {
+            on_end = function()
+                vim.g._ts_force_sync_parsing = nil
+                vim.api.nvim_set_decoration_provider(ns, {})
+            end,
+        })
     end,
 })
