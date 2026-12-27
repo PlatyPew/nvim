@@ -110,6 +110,7 @@ return {
     ["inspect"]               = { "\u{F1276}", "cyan"    }, -- md-magnify_scan
     ["hover"]                 = { "\u{F0528}", "cyan"    }, -- md-tooltip_text
     ["definition"]            = { "\u{F1774}", "blue"    }, -- md-file_marker
+    ["declaration"]           = { "\u{F0220}", "blue"    }, -- md-file_import
     ["implementation"]        = { "\u{F10F7}", "blue"    }, -- md-application_braces
     ["typedef"]               = { "\u{F0832}", "blue"    }, -- md-shape_outline
     ["reference"]             = { "\u{F0339}", "orange"  }, -- md-link_variant
@@ -267,6 +268,7 @@ return {
     ["type.sub"]              = { "\u{F0049}", "purple"  }, -- md-arrow_down_bold_hexagon_outline
     ["refactor"]              = { "\u{F1353}", "orange"  }, -- md-pencil_ruler
     ["extract"]               = { "\u{F03D5}", "orange"  }, -- md-package_up
+    ["inline"]                = { "\u{F03D4}", "orange"  }, -- md-package_down
     ["fix"]                   = { "\u{F0068}", "orange"  }, -- md-auto_fix
     ["inlay_hint"]            = { "\u{F0646}", "yellow"  }, -- md-format_annotation_plus
     ["git.commit"]            = { "\u{F071B}", "green"   }, -- md-source_commit_local

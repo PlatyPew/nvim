@@ -96,12 +96,15 @@ return {
         "PlatyPew/nvim-treesitter-locals",
         event = { "BufReadPost", "BufNewFile" },
         opts = {
+            lsp = true,
             highlight_definitions = true,
             cross_file = true,
             keymaps = {
                 smart_rename = "gnr",
                 goto_definition = "gnd",
+                goto_declaration = "gnD",
                 goto_implementation = "gni",
+                find_references_xref = "gnx",
                 goto_next_usage = "]]",
                 goto_previous_usage = "[[",
             },
