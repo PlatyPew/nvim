@@ -14,6 +14,8 @@ autocmd("BufReadPre", {
             vim.opt_local.swapfile = false
             vim.opt_local.undolevels = -1
             vim.opt_local.undoreload = 0
+            vim.opt_local.undofile = false
+            vim.b[args.buf].bigfile_pre = true
             vim.opt_local.foldmethod = "manual"
             vim.opt_local.list = false
             vim.opt_local.spell = false
@@ -22,6 +24,14 @@ autocmd("BufReadPre", {
             end
         end
     end,
+})
+
+vim.filetype.add({
+    pattern = {
+        [".+"] = function(_, buf)
+            return buf and vim.b[buf].bigfile_pre and "bigfile" or nil
+        end,
+    },
 })
 
 -- Remove comment on newline
