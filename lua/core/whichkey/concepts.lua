@@ -18,7 +18,6 @@ return {
     ["diagnostic"]            = { "\u{F0028}", "blue"    }, -- md-alert_circle
     ["diagnostic.all"]        = { "\u{F0027}", "purple"  }, -- md-alert_box
     ["notebook"]              = { "\u{F082E}", "yellow"  }, -- md-notebook
-    ["http"]                  = { "\u{F059F}", "blue"    }, -- md-web
     ["markdown"]              = { "\u{F0354}", "blue"    }, -- md-language_markdown
     ["docs"]                  = { "\u{F14F7}", "cyan"    }, -- md-book_open_variant
     ["task"]                  = { "\u{F0C59}", "green"   }, -- md-clipboard_play
@@ -327,7 +326,5 @@ return {
     ["save.line"]             = { "\u{F0CFB}", "green"   }, -- md-content_save_edit
     ["save.move"]             = { "\u{F0E27}", "green"   }, -- md-content_save_move
     ["window.hide"]           = { "\u{F0209}", "azure"   }, -- md-eye_off
-    ["http.headers"]          = { "\u{F06FC}", "blue"    }, -- md-page_layout_header
-    ["http.body"]             = { "\u{F06FA}", "blue"    }, -- md-page_layout_body
     ["completion.sql"]        = { "\u{F0866}", "cyan"    }, -- md-database_search
 }

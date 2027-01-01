@@ -6,7 +6,6 @@ return {
     { "gitsigns.nvim", version = "^2.1.0" },
     { "grug-far.nvim", version = "^1.6.67" },
     { "img-clip.nvim", version = "*" },
-    { "kulala.nvim", version = "^6.0.1" },
     { "mason-lspconfig.nvim", version = "^2.2.0" },
     { "mason-null-ls.nvim", version = "^2.6.0" },
     { "mason.nvim", version = "^2.2.1" },

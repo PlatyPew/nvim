@@ -59,19 +59,6 @@ return {
     },
 
     {
-        "mistweaverco/kulala.nvim",
-        ft = "http",
-        init = function()
-            vim.filetype.add({
-                extension = {
-                    ["http"] = "http",
-                },
-            })
-        end,
-        config = true,
-    },
-
-    {
         --[[ Start ipykernel ]]
         --[[ venv project_name # activate the project venv ]]
         --[[ pip install ipykernel ]]

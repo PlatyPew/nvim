@@ -1,7 +1,6 @@
 -- Prefix names. Row format: see config.lua.
 -- groups: needs desc. Hidden while prefix has no keys.
 -- keys: prefix some plugin window binds as a full key. Name shows while unmapped.
--- <Leader>h is a keys row so scoped.lua can rename it in CodeDiff.
 -- stylua: ignore
 return {
     groups = {
@@ -34,7 +33,6 @@ return {
     keys = {
         { "n", "<C-W>", "window", desc = "window" },
         { "n", "<C-Y>", "html", desc = "Emmet" },
-        { "n", "<Space>h", "http", desc = "Kulala" },
         { "n", "[", "seq.prev", desc = "Previous" },
         { "n", "]", "seq.next", desc = "Next" },
         { "n", "g", "goto", desc = "Go To" },
