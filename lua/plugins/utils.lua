@@ -13,7 +13,6 @@ return {
         lazy = false,
         opts = {
             bufdelete = { enabled = true },
-            quickfile = { enabled = true },
             scope = { enabled = true },
             terminal = { enabled = true },
             bigfile = {

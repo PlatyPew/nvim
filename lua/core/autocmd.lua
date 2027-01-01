@@ -71,12 +71,16 @@ autocmd("VimResized", {
 })
 
 -- Go to last loc when opening a buffer
-autocmd("BufReadPost", {
+autocmd({ "BufReadPost", "BufWinEnter" }, {
     group = augroup("last_loc", {}),
     callback = function(event)
+        if event.event == "BufWinEnter" and vim.v.vim_did_enter == 1 then
+            return
+        end
         local exclude = { "gitcommit" }
         local buf = event.buf
-        if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].lazyvim_last_loc then
+        local ft = vim.filetype.match({ buf = buf })
+        if vim.tbl_contains(exclude, ft) or vim.b[buf].lazyvim_last_loc then
             return
         end
         vim.b[buf].lazyvim_last_loc = true

@@ -2,8 +2,25 @@ return {
     {
         "romus204/tree-sitter-manager.nvim",
         enabled = vim.fn.executable("tree-sitter") == 1,
-        event = "BufRead",
+        event = { "User FirstPaint", "BufRead" },
+        priority = 100,
         opts = { auto_install = true },
+        config = function(_, opts)
+            require("tree-sitter-manager").setup(opts)
+            if not vim.g.first_paint then
+                return
+            end
+
+            -- colour the first frame
+            vim.g._ts_force_sync_parsing = true
+            pcall(function()
+                local ts, buf = vim.treesitter, vim.api.nvim_get_current_buf()
+                local lang = ts.language.get_lang(vim.filetype.match({ buf = buf }))
+                ts.highlighter.new(ts.languagetree.new(buf, lang, { injections = { [lang] = "" } }))
+                vim.cmd.redraw()
+            end)
+            vim.g._ts_force_sync_parsing = nil
+        end,
     },
 
     {

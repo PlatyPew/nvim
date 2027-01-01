@@ -95,31 +95,3 @@ function _G.qftf(info)
 end
 
 opt.qftf = "{info -> v:lua._G.qftf(info)}"
-
-vim.api.nvim_create_autocmd("BufReadPost", {
-    once = true,
-    callback = function(ev)
-        if vim.v.vim_did_enter == 1 then
-            return
-        end
-        -- go to last spot first, like last_loc
-        local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
-        if
-            mark[1] > 0
-            and mark[1] <= vim.api.nvim_buf_line_count(ev.buf)
-            and vim.filetype.match({ buf = ev.buf }) ~= "gitcommit"
-        then
-            pcall(vim.api.nvim_win_set_cursor, 0, mark)
-        end
-        vim.cmd.redraw()
-        -- first parse quit at 3 ms, colour come late. Let it finish, one frame only
-        vim.g._ts_force_sync_parsing = true
-        local ns = vim.api.nvim_create_namespace("first_ts_frame")
-        vim.api.nvim_set_decoration_provider(ns, {
-            on_end = function()
-                vim.g._ts_force_sync_parsing = nil
-                vim.api.nvim_set_decoration_provider(ns, {})
-            end,
-        })
-    end,
-})

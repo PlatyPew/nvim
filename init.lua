@@ -15,6 +15,7 @@ if vim.fn.has("nvim-0.13") ~= 1 then
 end
 
 require("core.options")
+require("core.startup")
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 local init_spec = vim.uv.fs_stat(lazypath)

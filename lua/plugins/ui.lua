@@ -21,7 +21,7 @@ return {
     {
         "nvim-lualine/lualine.nvim",
         cond = not vim.g.vscode,
-        event = "UIEnter",
+        event = { "User FirstPaint", "UIEnter" },
         config = function()
             local mode_map = {
                 n = "(ᴗ_ ᴗ。)",
@@ -150,6 +150,12 @@ return {
                     "quickfix",
                 },
             })
+
+            -- draw right away when opening a file
+            if vim.g.first_paint then
+                require("lualine").refresh({ force = true })
+                vim.cmd.redraw()
+            end
         end,
     },
 
