@@ -25,9 +25,6 @@ opt.splitbelow = true
 opt.splitright = true
 opt.tabstop = 4
 opt.cmdheight = 0 -- before foldexpr to prevent early vim.treesitter load
-opt.foldenable = false
-opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.updatetime = 50
 opt.whichwrap = "b,s,<,>,h,l"
 opt.wrap = true
@@ -37,6 +34,10 @@ opt.tabline = " " -- blank till lualine come
 opt.signcolumn = "yes" -- hold gutter, text no jump right
 opt.undodir = fn.stdpath("cache") .. "/undotree"
 opt.undofile = true
+opt.foldenable = false
+-- Load last as option evaluates foldexpr that loads vim.treesitter
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 -- Python packages
 if fn.isdirectory(fn.stdpath("data") .. "/venv") == 0 then

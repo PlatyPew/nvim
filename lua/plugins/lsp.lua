@@ -33,7 +33,16 @@ return {
         dependencies = { "neovim/nvim-lspconfig" },
         lazy = true,
         cmd = "Mason",
-        config = true,
+        config = function(_, opts)
+            -- mason plugins probe ~45 modules that not exist, each miss search every plugin.
+            table.insert(package.loaders, 3, function(mod)
+                if mod:find("^null%-ls%.builtins%.") or mod:find("^mason%-lspconfig%.lsp%.") then
+                    error("module '" .. mod .. "' not found", 0)
+                end
+            end)
+
+            require("mason").setup(opts)
+        end,
     },
 
     {
