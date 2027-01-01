@@ -109,5 +109,18 @@ return {
                 goto_previous_usage = "[[",
             },
         },
+        config = function(_, opts)
+            require("nvim-treesitter-locals").setup(opts)
+
+            -- No highlights with multicursors
+            local hl = require("nvim-treesitter-locals.highlight")
+            local show = hl.highlight_definitions
+            local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+            hl.highlight_definitions = function(buf)
+                local cursors = vim.api.nvim_buf_get_extmarks(buf, mc_ns, 0, -1, { limit = 1 })
+                local run = cursors[1] and hl.clear_highlights or show
+                run(buf)
+            end
+        end,
     },
 }
