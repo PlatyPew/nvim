@@ -10,43 +10,26 @@ return {
         config = function()
             local null_ls = require("null-ls")
 
+            local handlers = {}
+            for name, args in pairs({
+                clang_format = {
+                    "--style",
+                    "{IndentWidth: 4, PointerAlignment: Left, ColumnLimit: 100, AllowShortFunctionsOnASingleLine: Empty}",
+                },
+                prettier = { "--print-width=100" },
+                stylua = { "--column-width=100", "--indent-type=Spaces" },
+                yapf = { "--style", "{column_limit:100}" },
+            }) do
+                handlers[name] = function()
+                    null_ls.register(null_ls.builtins.formatting[name].with({ extra_args = args }))
+                end
+            end
+
             require("mason-null-ls").setup({
                 automatic_installation = true,
                 automatic_setup = true,
                 methods = { completion = false, hover = false },
-                handlers = {
-                    clang_format = function()
-                        null_ls.register(null_ls.builtins.formatting.clang_format.with({
-                            extra_args = {
-                                "--style",
-                                "{IndentWidth: 4, PointerAlignment: Left, ColumnLimit: 100, AllowShortFunctionsOnASingleLine: Empty}",
-                            },
-                        }))
-                    end,
-                    prettier = function()
-                        null_ls.register(null_ls.builtins.formatting.prettier.with({
-                            extra_args = {
-                                "--print-width=100",
-                            },
-                        }))
-                    end,
-                    stylua = function()
-                        null_ls.register(null_ls.builtins.formatting.stylua.with({
-                            extra_args = {
-                                "--column-width=100",
-                                "--indent-type=Spaces",
-                            },
-                        }))
-                    end,
-                    yapf = function()
-                        null_ls.register(null_ls.builtins.formatting.yapf.with({
-                            extra_args = {
-                                "--style",
-                                "{column_limit:100}",
-                            },
-                        }))
-                    end,
-                },
+                handlers = handlers,
             })
 
             null_ls.setup({

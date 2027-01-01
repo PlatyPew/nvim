@@ -5,10 +5,6 @@ return {
         priority = 1000,
         opts = {
             flavour = "mocha",
-            background = {
-                light = "latte",
-                dark = "mocha",
-            },
             transparent_background = true,
             integrations = {
                 blink_cmp = true,
@@ -28,23 +24,12 @@ return {
                 which_key = true,
             },
             lsp_styles = {
-                enabled = true,
-                virtual_text = {
-                    errors = { "italic" },
-                    hints = { "italic" },
-                    warnings = { "italic" },
-                    information = { "italic" },
-                    ok = { "italic" },
-                },
                 underlines = {
                     errors = { "undercurl" },
                     hints = { "undercurl" },
                     warnings = { "undercurl" },
                     information = { "undercurl" },
                     ok = { "undercurl" },
-                },
-                inlay_hints = {
-                    background = true,
                 },
             },
         },

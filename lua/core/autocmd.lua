@@ -77,17 +77,10 @@ autocmd({ "BufReadPost", "BufWinEnter" }, {
         if event.event == "BufWinEnter" and vim.v.vim_did_enter == 1 then
             return
         end
-        local exclude = { "gitcommit" }
         local buf = event.buf
-        local ft = vim.filetype.match({ buf = buf })
-        if vim.tbl_contains(exclude, ft) or vim.b[buf].lazyvim_last_loc then
-            return
-        end
-        vim.b[buf].lazyvim_last_loc = true
-        local mark = vim.api.nvim_buf_get_mark(buf, '"')
-        local lcount = vim.api.nvim_buf_line_count(buf)
-        if mark[1] > 0 and mark[1] <= lcount then
-            pcall(vim.api.nvim_win_set_cursor, 0, mark)
+        if vim.filetype.match({ buf = buf }) ~= "gitcommit" and not vim.b[buf].lazyvim_last_loc then
+            vim.b[buf].lazyvim_last_loc = true
+            pcall(vim.api.nvim_win_set_cursor, 0, vim.api.nvim_buf_get_mark(buf, '"'))
         end
     end,
 })

@@ -161,8 +161,6 @@ return {
 
     {
         "folke/snacks.nvim",
-        priority = 1000,
-        lazy = false,
         -- stylua: ignore
         keys = {
             { "<leader>nx", function() Snacks.notifier.hide() end, desc = "Hide Notifications" },

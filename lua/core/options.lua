@@ -10,11 +10,9 @@ opt.termguicolors = true
 
 -- Configurations
 opt.cursorline = true
-opt.encoding = "utf-8"
 opt.expandtab = true
 opt.list = true
 opt.listchars = "tab:»·,trail:·,nbsp:·"
-opt.mouse = "nvi"
 opt.number = true
 opt.relativenumber = true
 opt.shiftwidth = 4
@@ -27,7 +25,6 @@ opt.tabstop = 4
 opt.cmdheight = 0 -- before foldexpr to prevent early vim.treesitter load
 opt.updatetime = 50
 opt.whichwrap = "b,s,<,>,h,l"
-opt.wrap = true
 opt.showcmdloc = "statusline"
 opt.showtabline = 2 -- hold row for lualine, text no jump down
 opt.tabline = " " -- blank till lualine come
@@ -94,4 +91,4 @@ function _G.qftf(info)
     return ret
 end
 
-opt.qftf = "{info -> v:lua._G.qftf(info)}"
+opt.qftf = "v:lua.qftf"

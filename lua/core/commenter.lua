@@ -18,17 +18,6 @@ local BLOCK_COMMENTS = {
     python = { '"""', '"""' },
 }
 
-local LINE_ONLY = {
-    sh = true,
-    bash = true,
-    zsh = true,
-    ruby = true,
-    yaml = true,
-    toml = true,
-    fish = true,
-    perl = true,
-}
-
 local function get_indent(line)
     return line:match("^(%s*)")
 end
@@ -166,17 +155,12 @@ local function toggle_block_comment(lines, start_row, ft)
     replace_range(start_row, #lines, new_lines)
 end
 
-function M.toggle(vmode)
-    local start_row, end_row
-    if vmode == "line" or vmode == "char" then
-        start_row, end_row = vim.fn.line("'["), vim.fn.line("']")
-    else
-        start_row, end_row = vim.fn.line("'<"), vim.fn.line("'>")
-    end
+function M.toggle()
+    local start_row, end_row = vim.fn.line("'["), vim.fn.line("']")
     local lines = vim.api.nvim_buf_get_lines(0, start_row - 1, end_row, false)
     local ft = get_lang_at(start_row)
 
-    if start_row == end_row or LINE_ONLY[ft] then
+    if start_row == end_row then
         toggle_line_comment(lines, start_row, ft)
     else
         toggle_block_comment(lines, start_row, ft)

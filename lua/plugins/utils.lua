@@ -12,9 +12,7 @@ return {
         priority = 1000,
         lazy = false,
         opts = {
-            bufdelete = { enabled = true },
             scope = { enabled = true },
-            terminal = { enabled = true },
             bigfile = {
                 enabled = true,
                 notify = true,
@@ -37,11 +35,8 @@ return {
                     vim.opt_local.undolevels = -1
                     vim.opt_local.undoreload = 0
                     vim.b.completion = false
-                    vim.b.minianimate_disable = true
                     vim.b.minihipatterns_disable = true
                     pcall(vim.cmd, "RainbowDelimitersDisable")
-                    pcall(vim.cmd, "IBLDisable")
-                    pcall(vim.cmd, "IlluminatePauseBuf")
                     pcall(vim.treesitter.stop, ctx.buf)
                     for _, c in ipairs(vim.lsp.get_clients({ bufnr = ctx.buf })) do
                         vim.lsp.buf_detach_client(ctx.buf, c.id)

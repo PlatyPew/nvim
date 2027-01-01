@@ -107,7 +107,6 @@ return {
 
     {
         "igorlfs/nvim-dap-view",
-        lazy = true,
         dependencies = "mfussenegger/nvim-dap",
         -- stylua: ignore
         keys = {

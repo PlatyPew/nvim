@@ -1,16 +1,9 @@
-local has_supermaven
-local function supermaven_exists()
-    if has_supermaven == nil then
-        local s = vim.uv.fs_stat(vim.env.HOME .. "/.supermaven")
-        has_supermaven = s and s.type == "directory"
-    end
-    return has_supermaven
-end
+local has_supermaven = vim.fn.isdirectory(vim.env.HOME .. "/.supermaven") == 1
 
 return {
     {
         "supermaven-inc/supermaven-nvim",
-        enabled = supermaven_exists,
+        enabled = has_supermaven,
         build = function()
             local api = require("supermaven-nvim.api")
             api.start()
@@ -64,9 +57,7 @@ return {
     -- When supermaven eventually gets deprecated
     {
         "milanglacier/minuet-ai.nvim",
-        enabled = function()
-            return not supermaven_exists()
-        end,
+        enabled = not has_supermaven,
         event = "InsertEnter",
         config = function()
             require("minuet").setup({

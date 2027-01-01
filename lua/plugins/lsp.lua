@@ -3,7 +3,6 @@ return {
         "mason-org/mason-lspconfig.nvim",
         event = "BufReadPre",
         dependencies = { "mason-org/mason.nvim" },
-        lazy = true,
         config = function()
             if require("jit").os == "Linux" and require("jit").arch == "arm64" then
                 -- Mason ships no clangd build here, so enable the system one
@@ -31,7 +30,6 @@ return {
     {
         "mason-org/mason.nvim",
         dependencies = { "neovim/nvim-lspconfig" },
-        lazy = true,
         cmd = "Mason",
         config = function(_, opts)
             -- mason plugins probe ~45 modules that not exist, each miss search every plugin.
@@ -93,12 +91,8 @@ return {
                     border = "rounded",
                     source = true,
                     header = "",
-                    prefix = function(_)
-                        return "  ", ""
-                    end,
-                    suffix = function(_)
-                        return "  ", ""
-                    end,
+                    prefix = { "  ", "" },
+                    suffix = { "  ", "" },
                     max_width = 80,
                     focusable = false,
                 },
@@ -117,42 +111,12 @@ return {
         "nvim-java/nvim-java",
         ft = "java",
         config = function()
-            local runtimes
-            if vim.fn.has("macunix") == 1 then
-                runtimes = {
-                    {
-                        name = "JavaSE-11",
-                        path = "/Library/Java/JavaVirtualMachines/openjdk-11.jdk/Contents/Home",
-                    },
-                    {
-                        name = "JavaSE-17",
-                        path = "/Library/Java/JavaVirtualMachines/openjdk-17.jdk/Contents/Home",
-                    },
-                    {
-                        name = "JavaSE-21",
-                        path = "/Library/Java/JavaVirtualMachines/openjdk-21.jdk/Contents/Home",
-                        default = true,
-                    },
-                }
-                -- config = vim.fn.stdpath("data") .. "/mason/packages/jdtls/config_macos"
-            else
-                runtimes = {
-                    {
-                        name = "JavaSE-11",
-                        path = "/usr/lib/jvm/java-11-openjdk",
-                    },
-                    {
-                        name = "JavaSE-17",
-                        path = "/usr/lib/jvm/java-17-openjdk",
-                    },
-                    {
-                        name = "JavaSE-21",
-                        path = "/usr/lib/jvm/java-21-openjdk",
-                        default = true,
-                    },
-                }
-                -- config = vim.fn.stdpath("data") .. "/mason/packages/jdtls/config_linux"
-            end
+            local path = vim.fn.has("macunix") == 1
+                    and "/Library/Java/JavaVirtualMachines/openjdk-%s.jdk/Contents/Home"
+                or "/usr/lib/jvm/java-%s-openjdk"
+            local runtimes = vim.tbl_map(function(v)
+                return { name = "JavaSE-" .. v, path = path:format(v), default = v == "21" or nil }
+            end, { "11", "17", "21" })
 
             require("java").setup({
                 jdk = { auto_install = false },
@@ -170,12 +134,5 @@ return {
 
             vim.lsp.enable("jdtls")
         end,
-    },
-
-    {
-        "folke/snacks.nvim",
-        priority = 1000,
-        lazy = false,
-        opts = { rename = { enabled = true } },
     },
 }

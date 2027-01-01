@@ -1,7 +1,6 @@
 return {
     {
         "stevearc/oil.nvim",
-        lazy = true,
         cmd = "Oil",
         -- stylua: ignore
         keys = {
@@ -41,8 +40,6 @@ return {
 
     {
         "folke/snacks.nvim",
-        priority = 1000,
-        lazy = false,
         opts = {
             picker = { enabled = true },
         },
